@@ -278,3 +278,81 @@ export interface ComparisonResult {
   unmapped: MamtaRow[];
   counts: ComparisonCounts;
 }
+
+// ---------------------------------------------------------------------------
+// Progress — the catalog against what is actually implemented in Snurra.
+// ---------------------------------------------------------------------------
+
+/** Binary by design: a check is either delivered or it is not. "Partly covered"
+ *  is expressed in the mapping's note, not as a third state. */
+export type ProgressStatus = 'done' | 'not-done';
+
+/** One check as authored in snurra/worker's catalog — the snapshot in
+ *  `data/snurra-checks.ts`. `id` is the slug ("seo.title"), which is the engine
+ *  id, the DB key, and the stable key the progress map references. */
+export interface SnurraCheck {
+  id: string;
+  pillarId: string; // 'accessibility' | 'seo' | … — Snurra's 6, not the catalog's 29
+  categoryId: string; // dotted, e.g. 'seo.metadata'
+  title: string;
+  shortDesc: string;
+  scope: 'page' | 'site';
+  severity: string;
+  weight: number;
+  /** Snurra's single lifecycle flag: an inactive check does not run and is not
+   *  scored, so it does not count as delivered here. */
+  active: boolean;
+}
+
+/** One curated entry in `data/snurra-map.ts` — exactly one per catalog check.
+ *  `snurra: []` means not implemented; the note then says why. */
+export interface ProgressMapping {
+  catalog: CatalogRef;
+  snurra: string[]; // SnurraCheck ids
+  note?: string;
+}
+
+/** One displayed row: a catalog check with the Snurra checks that implement it,
+ *  or — on the `snurra-only` bucket — a Snurra check no catalog check claims. */
+export interface ProgressRow {
+  key: string;
+  catalog: CheckRow | null; // null on snurra-only rows
+  snurra: SnurraCheck[];
+  status: ProgressStatus;
+  /** Snurra checks resolved but none is active: built, not running. Still
+   *  `not-done`, badged so the distinction from "nothing exists" is visible. */
+  inactiveOnly: boolean;
+  /** No entry in the map at all — a check added in the app after the map was
+   *  authored. Not-done by default, but nobody has ruled on it. */
+  unmapped: boolean;
+  /** Ids in the map that match no check in the snapshot — a renamed/removed
+   *  Snurra check, surfaced rather than silently dropped. */
+  unresolved: string[];
+  note: string;
+}
+
+export interface ProgressPillarStat {
+  pillar: string;
+  total: number;
+  done: number;
+}
+
+/** `done + notDone === total === the catalog row count`. `snurraOnly` sits
+ *  OUTSIDE that partition — it counts Snurra checks, not catalog checks, so it
+ *  must never be added to the others. */
+export interface ProgressCounts {
+  total: number;
+  done: number;
+  notDone: number;
+  snurraOnly: number;
+  /** Catalog rows with no entry in the map — an authoring hole (or a custom
+   *  check added in the app). Counted within `notDone`. */
+  unmapped: number;
+  inactiveOnly: number;
+}
+
+export interface ProgressResult {
+  rows: ProgressRow[];
+  byPillar: ProgressPillarStat[];
+  counts: ProgressCounts;
+}

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "extract-data": "node scripts/extract-data.mjs",
-    "extract-mamta": "node scripts/extract-mamta.mjs"
+    "extract-mamta": "node scripts/extract-mamta.mjs",
+    "extract-snurra": "node scripts/extract-snurra.mjs"
   },
   "dependencies": {
     "@types/pg": "^8.20.0",
