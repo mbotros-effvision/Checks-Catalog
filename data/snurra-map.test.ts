@@ -1,7 +1,8 @@
-// Guards the hand-maintained progress map against both catalogs. A typo on
-// either side would otherwise move a delivered check into "not done" (or claim
-// one that does not exist) with no runtime error — a wrong headline number and
-// nothing to notice it by.
+// Guards the hand-maintained progress SEED against both catalogs. It runs once,
+// on an empty progress_entries table, and a typo on either side would silently
+// seed a delivered check as "not done" (or link one that does not exist) with no
+// runtime error — and once seeded, the database is the truth, so nothing would
+// ever correct it.
 import { describe, expect, it } from 'vitest';
 import { CHECKS } from './checks';
 import { SNURRA_CHECKS, SNURRA_CATEGORIES, SNURRA_PILLARS } from './snurra-checks';
@@ -69,10 +70,9 @@ describe('PROGRESS_MAP', () => {
     }
   });
 
-  // "Not implemented" is a claim about the engine, so it has to be justified
-  // somewhere — either by an obvious name or by a note. Entries that map to an
-  // INACTIVE check also need one, since "built but switched off" is the least
-  // obvious verdict on the tab.
+  // An entry linking only INACTIVE checks seeds as "not done" despite having
+  // Snurra checks attached — the least obvious verdict on the tab, so it has to
+  // carry a note saying why.
   it('explains every mapping that is not a plain hit', () => {
     const byId = new Map(SNURRA_CHECKS.map((s) => [s.id, s]));
     for (const entry of PROGRESS_MAP) {

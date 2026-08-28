@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CheckRow, ProgressMapping, SnurraCheck } from '@/types';
+import type { CheckRow, ProgressEntry, SnurraCheck } from '@/types';
 import { buildProgress } from './progress';
 
 let nextId = 1;
@@ -18,16 +18,19 @@ function snu(id: string, active = true): SnurraCheck {
   };
 }
 
+function entry(checkId: number, status: 'done' | 'not-done', snurra: string[] = []): ProgressEntry {
+  return { checkId, status, snurra, note: '' };
+}
+
 describe('buildProgress', () => {
-  it('marks a check done when a mapped Snurra check is active', () => {
+  it('takes the status straight from the stored entry', () => {
     const title = cat('Performance & SEO', 'Unique title tag present on every page');
     const logo = cat('Homepage', 'Logo links back to homepage');
-    const map: ProgressMapping[] = [
-      { catalog: 'Unique title tag present on every page', snurra: ['seo.title'] },
-      { catalog: 'Logo links back to homepage', snurra: [] },
-    ];
-
-    const r = buildProgress([title, logo], [snu('seo.title')], map);
+    const r = buildProgress(
+      [title, logo],
+      [snu('seo.title')],
+      [entry(title.id, 'done', ['seo.title']), entry(logo.id, 'not-done')],
+    );
 
     expect(r.counts.done).toBe(1);
     expect(r.counts.notDone).toBe(1);
@@ -35,93 +38,65 @@ describe('buildProgress', () => {
     expect(r.rows.find((x) => x.catalog?.id === logo.id)?.status).toBe('not-done');
   });
 
-  // The rule that keeps the headline honest: code that exists but is switched
-  // off is not delivered, because it neither runs nor scores.
-  it('counts a mapped-but-inactive check as not done, flagged inactiveOnly', () => {
+  // The database is the source of truth: a human may rule a check done even
+  // though every Snurra check linked to it is switched off, and the projection
+  // must not quietly overturn that.
+  it('does not recompute status from the linked checks', () => {
     const stmt = cat('Accessibility', 'Accessibility statement & key policy presence');
     const r = buildProgress(
       [stmt],
       [snu('a11y.statement', false)],
-      [{ catalog: 'Accessibility statement & key policy presence', snurra: ['a11y.statement'] }],
+      [entry(stmt.id, 'done', ['a11y.statement'])],
     );
 
-    expect(r.counts.done).toBe(0);
+    expect(r.counts.done).toBe(1);
+    expect(r.rows[0].status).toBe('done');
+    // …but the fact that nothing runs is still surfaced.
+    expect(r.rows[0].inactiveOnly).toBe(true);
     expect(r.counts.inactiveOnly).toBe(1);
-    const row = r.rows[0];
-    expect(row.status).toBe('not-done');
-    expect(row.inactiveOnly).toBe(true);
   });
 
-  it('mixes active and inactive: one active check is enough', () => {
+  it('clears inactiveOnly as soon as one linked check is active', () => {
     const contrast = cat('Accessibility', 'Colour contrast meets 4.5:1 ratio');
     const r = buildProgress(
       [contrast],
       [snu('a11y.contrast', false), snu('a11y.axe.color-contrast')],
-      [{ catalog: 'Colour contrast meets 4.5:1 ratio', snurra: ['a11y.contrast', 'a11y.axe.color-contrast'] }],
+      [entry(contrast.id, 'done', ['a11y.contrast', 'a11y.axe.color-contrast'])],
     );
 
-    expect(r.counts.done).toBe(1);
-    expect(r.counts.inactiveOnly).toBe(0);
     expect(r.rows[0].inactiveOnly).toBe(false);
+    expect(r.counts.inactiveOnly).toBe(0);
   });
 
-  it('disambiguates a duplicated catalog name via the pillar qualifier', () => {
-    const homepage = cat('Homepage', 'Profiling cookies off by default (Ex-US)');
-    const security = cat('Security', 'Profiling cookies off by default (Ex-US)');
-    const r = buildProgress(
-      [homepage, security],
-      [snu('security.cookie-flags')],
-      [
-        { catalog: 'Homepage :: Profiling cookies off by default (Ex-US)', snurra: ['security.cookie-flags'] },
-        { catalog: 'Security :: Profiling cookies off by default (Ex-US)', snurra: [] },
-      ],
-    );
-
-    expect(r.rows.find((x) => x.catalog?.id === homepage.id)?.status).toBe('done');
-    expect(r.rows.find((x) => x.catalog?.id === security.id)?.status).toBe('not-done');
-  });
-
-  // A custom check added on / has no mapping entry. It must land in not-done and
-  // be visible as an authoring hole rather than silently vanishing.
-  it('treats an unmapped catalog row as not done and counts it', () => {
+  // A check added after the seed ran has no row of its own yet.
+  it('treats a check with no entry as not done with nothing linked', () => {
     const custom = cat('Homepage', 'A check somebody added in the app');
     const r = buildProgress([custom], [], []);
 
-    expect(r.counts.unmapped).toBe(1);
     expect(r.counts.notDone).toBe(1);
     expect(r.rows[0].status).toBe('not-done');
-    expect(r.rows[0].unmapped).toBe(true);
+    expect(r.rows[0].snurra).toEqual([]);
+    expect(r.rows[0].note).toBe('');
   });
 
-  // A mapped-but-empty entry is a ruling ("not implemented"); an absent entry is
-  // not. The tab distinguishes them, so buildProgress has to.
-  it('separates a deliberate "not implemented" ruling from an absent entry', () => {
-    const ruled = cat('Homepage', 'Logo links back to homepage');
-    const r = buildProgress([ruled], [], [{ catalog: 'Logo links back to homepage', snurra: [] }]);
-
-    expect(r.counts.unmapped).toBe(0);
-    expect(r.rows[0].unmapped).toBe(false);
-    expect(r.rows[0].status).toBe('not-done');
-  });
-
-  it('surfaces a Snurra id that no longer exists in the snapshot', () => {
+  it('surfaces a linked Snurra id that no longer exists in the snapshot', () => {
     const row = cat('Technical SEO & Redirects', 'Soft-404 detection');
     const r = buildProgress(
       [row],
       [snu('seo.soft-404')],
-      [{ catalog: 'Soft-404 detection', snurra: ['seo.soft-404', 'seo.renamed-away'] }],
+      [entry(row.id, 'done', ['seo.soft-404', 'seo.renamed-away'])],
     );
 
     expect(r.rows[0].unresolved).toEqual(['seo.renamed-away']);
-    expect(r.rows[0].status).toBe('done'); // the surviving id still delivers it
+    expect(r.rows[0].snurra.map((s) => s.id)).toEqual(['seo.soft-404']);
   });
 
-  it('lists active Snurra checks no catalog check claims, outside the partition', () => {
+  it('lists active Snurra checks nothing links to, outside the partition', () => {
     const row = cat('Technical SEO & Redirects', 'Charset meta present');
     const r = buildProgress(
       [row],
       [snu('seo.charset'), snu('seo.twitter-card'), snu('seo.retired', false)],
-      [{ catalog: 'Charset meta present', snurra: ['seo.charset'] }],
+      [entry(row.id, 'done', ['seo.charset'])],
     );
 
     expect(r.counts.snurraOnly).toBe(1); // twitter-card; the inactive one is not listed
@@ -130,28 +105,29 @@ describe('buildProgress', () => {
     expect(r.counts.done + r.counts.notDone).toBe(r.counts.total);
   });
 
-  it('partitions the catalog exactly, and breaks down per pillar', () => {
-    const rows = [
-      cat('Homepage', 'One'),
-      cat('Homepage', 'Two'),
-      cat('Security', 'Three'),
-    ];
+  it('partitions the catalog exactly', () => {
+    const rows = [cat('Homepage', 'One'), cat('Homepage', 'Two'), cat('Security', 'Three')];
     const r = buildProgress(
       rows,
       [snu('seo.title')],
       [
-        { catalog: 'One', snurra: ['seo.title'] },
-        { catalog: 'Two', snurra: [] },
-        { catalog: 'Three', snurra: ['seo.title'] },
+        entry(rows[0].id, 'done', ['seo.title']),
+        entry(rows[1].id, 'not-done'),
+        entry(rows[2].id, 'done', ['seo.title']),
       ],
     );
 
     expect(r.counts.total).toBe(3);
+    expect(r.counts.done).toBe(2);
     expect(r.counts.done + r.counts.notDone).toBe(r.counts.total);
-    expect(r.byPillar).toEqual([
-      { pillar: 'Homepage', total: 2, done: 1 },
-      { pillar: 'Security', total: 1, done: 1 },
-    ]);
-    expect(r.byPillar.reduce((n, p) => n + p.done, 0)).toBe(r.counts.done);
+    expect(r.rows.filter((x) => x.catalog !== null)).toHaveLength(rows.length);
+  });
+
+  it('ignores an entry whose check is not in the catalog', () => {
+    const row = cat('Homepage', 'Only real row');
+    const r = buildProgress([row], [snu('seo.title')], [entry(row.id, 'done', ['seo.title']), entry(9999, 'done')]);
+
+    expect(r.counts.total).toBe(1);
+    expect(r.counts.done).toBe(1);
   });
 });

@@ -284,7 +284,12 @@ export interface ComparisonResult {
 // ---------------------------------------------------------------------------
 
 /** Binary by design: a check is either delivered or it is not. "Partly covered"
- *  is expressed in the mapping's note, not as a third state. */
+ *  is expressed in the note, not as a third state.
+ *
+ *  The runtime source of truth is the `progress_entries` table, NOT the mapping
+ *  file: `data/snurra-map.ts` seeds it once on a fresh database, exactly the way
+ *  `data/checks.ts` seeds `checks`. After that the DB is authoritative and the
+ *  status is toggled in the app. */
 export type ProgressStatus = 'done' | 'not-done';
 
 /** One check as authored in snurra/worker's catalog — the snapshot in
@@ -304,12 +309,25 @@ export interface SnurraCheck {
   active: boolean;
 }
 
-/** One curated entry in `data/snurra-map.ts` — exactly one per catalog check.
- *  `snurra: []` means not implemented; the note then says why. */
+/** SEED shape (the 217 curated rows in `data/snurra-map.ts`), keyed by catalog
+ *  check NAME because the seed runs before ids exist — the same relationship
+ *  `Check` has to `CheckRow`. `snurra: []` means not implemented; the note then
+ *  says why. Read only by the seeder; never at request time. */
 export interface ProgressMapping {
   catalog: CatalogRef;
   snurra: string[]; // SnurraCheck ids
   note?: string;
+}
+
+/** A row of `progress_entries` — the runtime source of truth for one catalog
+ *  check. `status` is what the team has ruled, seeded from the mapping file and
+ *  toggled in the app thereafter. A catalog check with no row (one added after
+ *  the seed ran) reads as not done with nothing linked. */
+export interface ProgressEntry {
+  checkId: number;
+  status: ProgressStatus;
+  snurra: string[]; // SnurraCheck ids
+  note: string;
 }
 
 /** One displayed row: a catalog check with the Snurra checks that implement it,
@@ -318,23 +336,16 @@ export interface ProgressRow {
   key: string;
   catalog: CheckRow | null; // null on snurra-only rows
   snurra: SnurraCheck[];
+  /** The stored verdict. Toggled in the app; never recomputed from the map. */
   status: ProgressStatus;
-  /** Snurra checks resolved but none is active: built, not running. Still
-   *  `not-done`, badged so the distinction from "nothing exists" is visible. */
+  /** Linked Snurra checks exist but none is active: built, not running. Shown as
+   *  a flag so the distinction from "nothing is linked" stays visible — it no
+   *  longer forces the status, since a human owns that now. */
   inactiveOnly: boolean;
-  /** No entry in the map at all — a check added in the app after the map was
-   *  authored. Not-done by default, but nobody has ruled on it. */
-  unmapped: boolean;
-  /** Ids in the map that match no check in the snapshot — a renamed/removed
-   *  Snurra check, surfaced rather than silently dropped. */
+  /** Linked ids that match no check in the current snapshot — a renamed or
+   *  removed Snurra check, surfaced rather than silently dropped. */
   unresolved: string[];
   note: string;
-}
-
-export interface ProgressPillarStat {
-  pillar: string;
-  total: number;
-  done: number;
 }
 
 /** `done + notDone === total === the catalog row count`. `snurraOnly` sits
@@ -345,14 +356,10 @@ export interface ProgressCounts {
   done: number;
   notDone: number;
   snurraOnly: number;
-  /** Catalog rows with no entry in the map — an authoring hole (or a custom
-   *  check added in the app). Counted within `notDone`. */
-  unmapped: number;
   inactiveOnly: number;
 }
 
 export interface ProgressResult {
   rows: ProgressRow[];
-  byPillar: ProgressPillarStat[];
   counts: ProgressCounts;
 }

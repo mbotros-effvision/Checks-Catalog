@@ -274,32 +274,24 @@ html[data-theme="dark"] .cmp-note.is-warn { color: #f87171; }
 }
 
 /* ---------- Snurra progress (Progress tab) ---------- */
-/* Reuses .cmp-stat / .cmp-tabs / .cmp-table wholesale; only the headline, the
-   per-pillar bars and the inactive flag are new. */
-.prg-headline { display: flex; align-items: center; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow); margin-bottom: 14px; }
-.prg-headline-n { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.prg-headline-n b { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--accent); }
-.prg-headline-n span { font-size: 15px; font-weight: 700; color: var(--muted-2); }
-.prg-headline-body { flex: 1; min-width: 0; }
-.prg-headline-body p { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 9px; max-width: 780px; }
-.prg-headline-body p b { color: var(--ink); font-weight: 700; }
-@media (max-width: 640px) { .prg-headline { flex-direction: column; align-items: flex-start; gap: 12px; } }
-
-.prg-bar { height: 8px; border-radius: 6px; background: var(--track); border: 1px solid var(--line); overflow: hidden; }
-.prg-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #fff)); }
-
-.prg-pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 9px 16px; margin: 0 0 18px; }
-.prg-pillar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-.prg-pillar-name { font-size: 11px; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.prg-pillar-n { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink); }
-
-.cmp-stat.is-done .n { color: #15803d; }
-html[data-theme="dark"] .cmp-stat.is-done .n { color: #4ade80; }
+/* Reuses .cmp-tabs / .cmp-table / .fgroup wholesale; only the pillar column and
+   the two row flags are new. */
+.prg-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+.prg-toolbar .count-chip { margin-left: auto; align-self: center; }
+.prg-pillar-cell { font-size: 11.5px; font-weight: 600; color: var(--text-soft); }
+/* A snurra-only row shows Snurra's pillar, not a catalog one — muted so the
+   column does not read as if the catalog had a pillar by that name. */
+.prg-pillar-cell.is-snurra { color: var(--muted-2); font-weight: 500; font-style: italic; }
 
 /* One catalog row can list several Snurra checks; each gets its own line. */
 .prg-snurra { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; padding: 2px 0; }
 .prg-flag { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #fef3c7; color: #854d0e; white-space: nowrap; }
-.prg-flag.is-unmapped { background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--muted); margin-bottom: 4px; }
+.prg-flag.is-moved { background: var(--accent-soft); color: var(--accent); margin-bottom: 4px; }
+
+/* The editable verdict. A row toggled on the current tab is held in place until
+   the tab or filter changes, dimmed, so it never vanishes under the cursor. */
+.prg-check { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); }
+.cmp-table tr.is-moved > td { opacity: .55; }
 
 /* ---------- native tools-coverage summary (Tools Analysis tab) ---------- */
 .tsum { margin-top: 2px; }
