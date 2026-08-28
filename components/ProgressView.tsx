@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import type { ProgressResult, ProgressRow, ProgressStatus } from '@/types';
+import type { ProgressResult, ProgressRow, ProgressStatus, SnurraCheck } from '@/types';
 import { srcCls } from '@/lib/taxonomy';
 import { SNURRA_CATEGORIES, SNURRA_PILLARS } from '@/data/snurra-checks';
 
@@ -60,6 +60,20 @@ function CatalogCell({ row }: { row: ProgressRow }) {
   );
 }
 
+/** Group a row's linked checks by their Snurra category, keeping first-appearance
+ *  order. Snurra's own shape is pillar → category → check, so the cell shows that
+ *  hierarchy rather than a flat list of slugs — and a row linking two checks from
+ *  one category states the category once. */
+function groupByCategory(checks: SnurraCheck[]): { categoryId: string; checks: SnurraCheck[] }[] {
+  const groups: { categoryId: string; checks: SnurraCheck[] }[] = [];
+  for (const c of checks) {
+    const g = groups.find((x) => x.categoryId === c.categoryId);
+    if (g) g.checks.push(c);
+    else groups.push({ categoryId: c.categoryId, checks: [c] });
+  }
+  return groups;
+}
+
 function SnurraCell({ row }: { row: ProgressRow }) {
   if (row.snurra.length === 0) {
     return row.unresolved.length > 0 ? (
@@ -70,18 +84,29 @@ function SnurraCell({ row }: { row: ProgressRow }) {
   }
   return (
     <>
-      {row.snurra.map((s) => (
-        <div className="prg-snurra" key={s.id}>
-          <span className="cell-id">{s.id}</span>
-          <span className="cn">{s.title}</span>
-          {!s.active && (
-            <span className="prg-flag" title="Authored in Snurra but inactive — it does not run and is not scored.">
-              built, inactive
-            </span>
-          )}
-          {!row.catalog && <span className="cell-pillar">{SNURRA_CATEGORIES[s.categoryId] ?? s.categoryId}</span>}
-        </div>
-      ))}
+      {groupByCategory(row.snurra).map((g) => {
+        const first = g.checks[0];
+        return (
+          <div className="prg-group" key={g.categoryId}>
+            <div className="prg-crumb">
+              <span className="prg-crumb-pillar">{SNURRA_PILLARS[first.pillarId] ?? first.pillarId}</span>
+              <span className="prg-crumb-sep">›</span>
+              <span>{SNURRA_CATEGORIES[g.categoryId] ?? g.categoryId}</span>
+            </div>
+            {g.checks.map((s) => (
+              <div className="prg-snurra" key={s.id}>
+                <span className="cn">{s.title}</span>
+                <span className="cell-id">{s.id}</span>
+                {!s.active && (
+                  <span className="prg-flag" title="Authored in Snurra but inactive — it does not run and is not scored.">
+                    built, inactive
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        );
+      })}
       {row.unresolved.length > 0 && (
         <span className="cell-none is-warn">unresolved: {row.unresolved.join(', ')}</span>
       )}
