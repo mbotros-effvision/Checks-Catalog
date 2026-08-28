@@ -295,10 +295,27 @@ html[data-theme="dark"] .cmp-note.is-warn { color: #f87171; }
 .prg-flag { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #fef3c7; color: #854d0e; white-space: nowrap; }
 .prg-flag.is-moved { background: var(--accent-soft); color: var(--accent); margin-bottom: 4px; }
 
-/* The editable verdict. A row toggled on the current tab is held in place until
-   the tab or filter changes, dimmed, so it never vanishes under the cursor. */
-.prg-check { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); }
+/* A row changed on the current tab is held in place until the tab or filter
+   changes, dimmed, so it never vanishes under the cursor. */
 .cmp-table tr.is-moved > td { opacity: .55; }
+
+/* Per-row actions: move to the other bucket, and open the mapping editor. */
+.prg-actions { display: flex; flex-direction: column; gap: 5px; align-items: stretch; }
+.prg-act { padding: 5px 9px; font-size: 11px; white-space: nowrap; }
+.prg-act.is-open { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+/* Inline pillar → category → check cascade, opened inside the Snurra cell. */
+.prg-editor { margin-top: 8px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); display: flex; flex-direction: column; gap: 7px; }
+.prg-editor-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.prg-editor-row select { font-family: inherit; font-size: 11.5px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); flex: 1; min-width: 130px; max-width: 100%; }
+.prg-editor-row select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.prg-editor-row .btn { padding: 5px 10px; font-size: 11px; }
+.prg-linked { display: flex; flex-wrap: wrap; gap: 5px; }
+.prg-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 99px; padding: 3px 4px 3px 10px; color: var(--text-soft); }
+.prg-chip.is-warn { border-color: #b91c1c; color: #b91c1c; }
+.prg-chip-x { font-family: var(--mono); font-size: 13px; line-height: 1; background: none; border: none; color: var(--muted-2); cursor: pointer; padding: 0 5px; border-radius: 99px; }
+.prg-chip-x:hover { color: #b91c1c; background: var(--track); }
+html[data-theme="dark"] .prg-chip.is-warn { border-color: #f87171; color: #f87171; }
 
 /* ---------- native tools-coverage summary (Tools Analysis tab) ---------- */
 .tsum { margin-top: 2px; }

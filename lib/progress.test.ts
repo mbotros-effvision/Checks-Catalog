@@ -91,7 +91,9 @@ describe('buildProgress', () => {
     expect(r.rows[0].snurra.map((s) => s.id)).toEqual(['seo.soft-404']);
   });
 
-  it('lists active Snurra checks nothing links to, outside the partition', () => {
+  // The tab shows the catalog and nothing else: Snurra checks that no catalog
+  // check links to are not rows, and do not affect any total.
+  it('emits one row per catalog check and no others', () => {
     const row = cat('Technical SEO & Redirects', 'Charset meta present');
     const r = buildProgress(
       [row],
@@ -99,9 +101,9 @@ describe('buildProgress', () => {
       [entry(row.id, 'done', ['seo.charset'])],
     );
 
-    expect(r.counts.snurraOnly).toBe(1); // twitter-card; the inactive one is not listed
-    expect(r.rows.filter((x) => x.catalog === null).map((x) => x.snurra[0].id)).toEqual(['seo.twitter-card']);
-    // and it does not disturb the catalog-side totals
+    expect(r.rows).toHaveLength(1);
+    expect(r.rows[0].catalog.id).toBe(row.id);
+    expect(r.counts.total).toBe(1);
     expect(r.counts.done + r.counts.notDone).toBe(r.counts.total);
   });
 

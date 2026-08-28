@@ -472,14 +472,24 @@ export async function listProgressEntries(): Promise<ProgressEntry[]> {
   }));
 }
 
-/** Set the verdict for one check. Upserts, so a check added after the seed ran
- *  gets its row the first time somebody rules on it. */
-export async function setProgressStatus(checkId: number, status: ProgressStatus): Promise<boolean> {
+/** Update the verdict and/or the linked Snurra checks for one catalog check.
+ *  Upserts, so a check added after the seed ran gets its row the first time
+ *  somebody rules on it. Each field is left alone when the patch omits it. */
+export async function updateProgressEntry(
+  checkId: number,
+  patch: { status?: ProgressStatus; snurra?: string[] },
+): Promise<boolean> {
   await ensureSchema();
+  // A fresh row needs concrete values, so the insert falls back to not-done /
+  // nothing linked for whichever half the patch does not carry.
   const { rowCount } = await pool.query(
-    `INSERT INTO progress_entries (check_id, status) VALUES ($1, $2)
-     ON CONFLICT (check_id) DO UPDATE SET status = EXCLUDED.status, updated_at = now()`,
-    [checkId, status],
+    `INSERT INTO progress_entries (check_id, status, snurra_ids)
+     VALUES ($1, COALESCE($2, 'not-done'), COALESCE($3::jsonb, '[]'::jsonb))
+     ON CONFLICT (check_id) DO UPDATE SET
+       status     = COALESCE($2, progress_entries.status),
+       snurra_ids = COALESCE($3::jsonb, progress_entries.snurra_ids),
+       updated_at = now()`,
+    [checkId, patch.status ?? null, patch.snurra ? JSON.stringify(patch.snurra) : null],
   );
   return (rowCount ?? 0) > 0;
 }

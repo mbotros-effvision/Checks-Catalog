@@ -330,11 +330,12 @@ export interface ProgressEntry {
   note: string;
 }
 
-/** One displayed row: a catalog check with the Snurra checks that implement it,
- *  or — on the `snurra-only` bucket — a Snurra check no catalog check claims. */
+/** One displayed row: a catalog check with the Snurra checks that implement it.
+ *  Exactly one row per catalog check — Snurra checks that no catalog check
+ *  claims are not shown. */
 export interface ProgressRow {
   key: string;
-  catalog: CheckRow | null; // null on snurra-only rows
+  catalog: CheckRow;
   snurra: SnurraCheck[];
   /** The stored verdict. Toggled in the app; never recomputed from the map. */
   status: ProgressStatus;
@@ -348,14 +349,11 @@ export interface ProgressRow {
   note: string;
 }
 
-/** `done + notDone === total === the catalog row count`. `snurraOnly` sits
- *  OUTSIDE that partition — it counts Snurra checks, not catalog checks, so it
- *  must never be added to the others. */
+/** `done + notDone === total === the catalog row count`. */
 export interface ProgressCounts {
   total: number;
   done: number;
   notDone: number;
-  snurraOnly: number;
   inactiveOnly: number;
 }
 
