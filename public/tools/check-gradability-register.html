@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var t=localStorage.getItem('spectera_theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+<title>Check Gradability Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ground: #f4f7f8;
+    --surface: #ffffff;
+    --surface-sunk: #eef2f4;
+    --ink: #121b1f;
+    --ink-mid: #3d4f57;
+    --ink-soft: #6a7c84;
+    --rule: #dbe3e6;
+    --rule-soft: #e9eef0;
+    --accent: #0d6b6b;
+    --accent-soft: #e0f0ef;
+
+    --cls-a: #0d6b6b;
+    --cls-a-bg: #ddefee;
+    --cls-b: #8f5f04;
+    --cls-b-bg: #f7ecd6;
+    --cls-c: #3a5798;
+    --cls-c-bg: #e2e8f6;
+    --cls-d: #64757c;
+    --cls-d-bg: #e8edef;
+
+    --shadow: 0 1px 2px rgba(18, 27, 31, .05), 0 8px 24px -16px rgba(18, 27, 31, .3);
+
+    --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0e1417;
+      --surface: #151e22;
+      --surface-sunk: #111a1d;
+      --ink: #e4ecee;
+      --ink-mid: #aebcc2;
+      --ink-soft: #83959c;
+      --rule: #253238;
+      --rule-soft: #1d282d;
+      --accent: #46b5ad;
+      --accent-soft: #14312f;
+
+      --cls-a: #4cbdb4;
+      --cls-a-bg: #123430;
+      --cls-b: #d9a441;
+      --cls-b-bg: #35290f;
+      --cls-c: #8aa6e0;
+      --cls-c-bg: #1a2542;
+      --cls-d: #9aabb2;
+      --cls-d-bg: #1f2a2f;
+
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0e1417;
+    --surface: #151e22;
+    --surface-sunk: #111a1d;
+    --ink: #e4ecee;
+    --ink-mid: #aebcc2;
+    --ink-soft: #83959c;
+    --rule: #253238;
+    --rule-soft: #1d282d;
+    --accent: #46b5ad;
+    --accent-soft: #14312f;
+
+    --cls-a: #4cbdb4;
+    --cls-a-bg: #123430;
+    --cls-b: #d9a441;
+    --cls-b-bg: #35290f;
+    --cls-c: #8aa6e0;
+    --cls-c-bg: #1a2542;
+    --cls-d: #9aabb2;
+    --cls-d-bg: #1f2a2f;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ── Masthead ─────────────────────────────────────────────── */
+
+  .masthead {
+    padding: 56px 0 32px;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-family: var(--f-data);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    line-height: 1.04;
+    letter-spacing: -.022em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    max-width: 64ch;
+    font-size: 1.06rem;
+    color: var(--ink-mid);
+    margin: 0;
+  }
+
+  /* ── Headline panel ───────────────────────────────────────── */
+
+  .headline {
+    margin-top: 36px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 3px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .headline h2 {
+    font-family: var(--f-display);
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -.014em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .headline h2 .fig { font-family: var(--f-data); color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .headline p { margin: 0; color: var(--ink-mid); max-width: 76ch; }
+
+  /* ── Class tiles ──────────────────────────────────────────── */
+
+  .tiles {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 3px solid var(--tile-hue);
+  }
+
+  .tile-a { --tile-hue: var(--cls-a); }
+  .tile-b { --tile-hue: var(--cls-b); }
+  .tile-c { --tile-hue: var(--cls-c); }
+  .tile-d { --tile-hue: var(--cls-d); }
+
+  .tile-n {
+    font-family: var(--f-data);
+    font-size: 2.15rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--tile-hue);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tile-label {
+    font-family: var(--f-display);
+    font-size: .93rem;
+    font-weight: 600;
+    letter-spacing: -.005em;
+  }
+
+  .tile-note { font-size: .82rem; color: var(--ink-soft); line-height: 1.45; }
+
+  /* ── Sections ─────────────────────────────────────────────── */
+
+  section { margin-top: 60px; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 20px;
+  }
+
+  h2.sec {
+    font-family: var(--f-display);
+    font-size: 1.42rem;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    margin: 0;
+  }
+
+  .sec-meta {
+    font-family: var(--f-data);
+    font-size: .76rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  h3.sub {
+    font-family: var(--f-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 30px 0 12px;
+    letter-spacing: -.008em;
+  }
+
+  p.lede { max-width: 74ch; color: var(--ink-mid); margin: 0 0 18px; }
+
+  /* ── Legend ───────────────────────────────────────────────── */
+
+  .legend { display: flex; flex-direction: column; gap: 12px; }
+
+  .legend-row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .legend-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .legend-row p { margin: 0; color: var(--ink-mid); font-size: .93rem; }
+
+  /* ── Chips ────────────────────────────────────────────────── */
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--f-data);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .chip-a { color: var(--cls-a); background: var(--cls-a-bg); }
+  .chip-b { color: var(--cls-b); background: var(--cls-b-bg); }
+  .chip-c { color: var(--cls-c); background: var(--cls-c-bg); }
+  .chip-d { color: var(--cls-d); background: var(--cls-d-bg); }
+
+  /* ── Filter bar ───────────────────────────────────────────── */
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: var(--surface-sunk);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  .filters .fl {
+    font-family: var(--f-data);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-right: 4px;
+  }
+
+  button.f {
+    font-family: var(--f-data);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    padding: 5px 11px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+
+  button.f:hover { border-color: var(--ink-soft); color: var(--ink); }
+  button.f:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.f[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+
+  /* ── Tables ───────────────────────────────────────────────── */
+
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+  }
+
+  table { border-collapse: collapse; width: 100%; min-width: 1020px; }
+
+  thead th {
+    text-align: left;
+    font-family: var(--f-data);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 11px 14px;
+    background: var(--surface-sunk);
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.hidden { display: none; }
+
+  .k {
+    font-family: var(--f-data);
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .t { display: block; color: var(--ink-soft); font-size: .78rem; margin-top: 2px; max-width: 22ch; }
+
+  .val { font-family: var(--f-data); font-size: .79rem; color: var(--accent); }
+  .std { font-family: var(--f-data); font-size: .78rem; color: var(--ink-mid); }
+  .drift { color: var(--cls-b); font-weight: 500; }
+  .none { color: var(--ink-soft); font-style: italic; }
+  td.c { width: 1%; white-space: nowrap; }
+
+  /* ── Axe grid ─────────────────────────────────────────────── */
+
+  .axe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--rule-soft);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .axe-cell {
+    background: var(--surface);
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .axe-cell .r { font-family: var(--f-data); font-size: .74rem; color: var(--ink); }
+  .axe-cell .n { font-size: .76rem; color: var(--ink-soft); }
+  .axe-cell .s {
+    font-family: var(--f-data);
+    font-size: 9.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .s-critical { color: #b5442f; }
+  .s-major { color: #9a6a10; }
+  .s-minor { color: var(--ink-soft); }
+  .s-informational { color: var(--ink-soft); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .s-critical { color: #e08a76; }
+    :root:not([data-theme="light"]) .s-major { color: #d6a94f; }
+  }
+  :root[data-theme="dark"] .s-critical { color: #e08a76; }
+  :root[data-theme="dark"] .s-major { color: #d6a94f; }
+
+  /* ── Findings ─────────────────────────────────────────────── */
+
+  ol.findings { list-style: none; counter-reset: f; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+
+  ol.findings > li {
+    counter-increment: f;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  ol.findings > li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  ol.findings > li::before {
+    content: counter(f, decimal-leading-zero);
+    font-family: var(--f-data);
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  ol.findings h4 {
+    font-family: var(--f-display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 5px;
+    letter-spacing: -.006em;
+  }
+
+  ol.findings p { margin: 0; color: var(--ink-mid); max-width: 76ch; font-size: .93rem; }
+  ol.findings p + p { margin-top: 7px; }
+
+  code {
+    font-family: var(--f-data);
+    font-size: .84em;
+    background: var(--surface-sunk);
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: var(--ink);
+  }
+
+  .foot {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-size: .82rem;
+    color: var(--ink-soft);
+    max-width: 76ch;
+  }
+
+  @media (max-width: 640px) {
+    .legend-row { grid-template-columns: 1fr; gap: 6px; }
+    .masthead { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Snurra · Site Audit · 166 active checks</div>
+    <h1>Where a graded severity could actually come from</h1>
+    <p class="standfirst">Every active check, the tool that measures it, the value it already produces, and whether a
+      grading scale exists — in Snurra, or upstream in the tool itself.</p>
+  </header>
+
+  <div class="headline">
+    <h2><span class="fig">146</span> of <span class="fig">166</span> active checks carry a signal a severity could be
+      graded from. <span class="fig">20</span> do not.</h2>
+    <p>Counted by what the code does, not by what the catalog declares. A check qualifies when a magnitude already
+      exists somewhere the engine can reach: computed inside its <code>run()</code> body, or handed over by the tool
+      that measures it. The 20 that do not qualify are presence facts — a page has a <code>lang</code> attribute or it
+      does not — and a static severity is the right answer for them under any model.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile tile-a">
+      <div class="tile-n">38</div>
+      <div class="tile-label">Declared numeric</div>
+      <div class="tile-note">A number and a target already live in <code>checks.standard</code>. Bandable with no new
+        measurement and no code change to the check.</div>
+    </div>
+    <div class="tile tile-b">
+      <div class="tile-n">30</div>
+      <div class="tile-label">Measured, undeclared</div>
+      <div class="tile-note">The check computes a count, share or byte total — the catalog says
+        <code>boolean</code>/<code>string</code>. The catalog entry is wrong, not the check.</div>
+    </div>
+    <div class="tile tile-c">
+      <div class="tile-n">83</div>
+      <div class="tile-label">Graded upstream, discarded</div>
+      <div class="tile-note">axe-core, ImmuniWeb, Google and Site24x7 hand us a level, grade or score. Snurra collapses
+        it to a boolean at the adapter or the check. Five of these — the Core Web Vitals — are also class A.</div>
+    </div>
+    <div class="tile tile-d">
+      <div class="tile-n">20</div>
+      <div class="tile-label">Genuinely binary</div>
+      <div class="tile-note">A presence fact with no magnitude in Snurra or in the tool. These keep a static severity
+        under any graded model.</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sec">How to read the class column</h2>
+      <span class="sec-meta">A check may be both A and C</span>
+    </div>
+    <div class="legend">
+      <div class="legend-row">
+        <span class="chip chip-a">A · declared</span>
+        <p>Snurra measures a number and the catalog says so. Add threshold bands to <code>CheckStandard</code> and the
+          check needs no other change.</p>
+      </div>
+      <div class="legend-row">
+        <span class="chip chip-b">B · undeclared</span>
+        <p>The <code>run()</code> body computes a real magnitude — usually visible in the finding's
+          <code>current:</code> string or in a <code>closeness.ts</code> kernel call — but the authored standard
+          declares it boolean or string. Fix the catalog entry, then band it.</p>
+      </div>
+      <div class="legend-row">
+        <span class="chip chip-c">C · upstream</span>
+        <p>The measuring tool publishes its own graded scale. Snurra receives it and throws it away — at the adapter
+          (<code>mapResponse</code>) or at the check.</p>
+      </div>
+      <div class="legend-row">
+        <span class="chip chip-d">D · binary</span>
+        <p>A presence fact. No magnitude exists in Snurra or in the vendor payload; grading would mean inventing one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sec">The register</h2>
+      <span class="sec-meta">97 hand-authored checks</span>
+    </div>
+
+    <div class="filters">
+      <span class="fl">Show</span>
+      <button class="f" type="button" data-f="all" aria-pressed="true">All 97</button>
+      <button class="f" type="button" data-f="a" aria-pressed="false">A · declared</button>
+      <button class="f" type="button" data-f="b" aria-pressed="false">B · undeclared</button>
+      <button class="f" type="button" data-f="c" aria-pressed="false">C · upstream</button>
+      <button class="f" type="button" data-f="d" aria-pressed="false">D · binary</button>
+    </div>
+    <p class="lede">One row covers the seven per-vendor script-impact checks, which are byte-for-byte identical apart
+      from the host matcher — so the register is 91 rows for 97 checks. The 69 axe rules are listed separately below.</p>
+
+    <h3 class="sub">Accessibility — hand-authored (7)</h3>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a">
+            <td><span class="k">a11y.img-alt</span><span class="t">Images have alt text</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Alt coverage — <span class="val">12 missing / 40 total</span> = 70%</td>
+            <td class="std">percentage · ≥100%</td>
+            <td>WCAG 1.1.1 (A) is binary at SC level; the percentage is Snurra's own</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">a11y.focus-visible</span><span class="t">Focus indicator visible</span></td>
+            <td>Snurra focus probe (Playwright)</td>
+            <td>Share of focusables with an indicator — <span class="val">18 of 25</span> = 72%, via
+              <code>shareCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td>WCAG 2.4.7 (AA) — binary</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">a11y.reflow</span><span class="t">Reflows at 320px</span></td>
+            <td>Snurra layout-stress probe</td>
+            <td>Horizontal scroll + offending elements — <span class="val">3 offenders</span></td>
+            <td class="std drift">boolean — count available</td>
+            <td>WCAG 1.4.10 (AA) — binary</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">a11y.resize-text</span><span class="t">Text zooms to 200%</span></td>
+            <td>Snurra layout-stress probe</td>
+            <td>Clipped elements at 200% zoom — <span class="val">5 clipped</span></td>
+            <td class="std drift">boolean — count available</td>
+            <td>WCAG 1.4.4 (AA) — binary</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">a11y.text-spacing</span><span class="t">Text spacing overrides</span></td>
+            <td>Snurra layout-stress probe</td>
+            <td>Clipped elements under WCAG spacing — <span class="val">2 clipped</span></td>
+            <td class="std drift">boolean — count available</td>
+            <td>WCAG 1.4.12 (AA) — binary</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">a11y.html-lang</span><span class="t">Page declares a language</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td><code>&lt;html lang&gt;</code> present — <span class="val">absent</span></td>
+            <td class="std">boolean</td>
+            <td class="none">WCAG 3.1.1 (A) — binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">a11y.status-messages</span><span class="t">Live regions present</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Count of aria-live regions — <span class="val">0</span> (any &gt;0 passes)</td>
+            <td class="std">boolean</td>
+            <td class="none">WCAG 4.1.3 (AA) — binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">SEO — indexation (9)</h3>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a">
+            <td><span class="k">seo.broken-links</span></td>
+            <td>Snurra link scanner (HTTP + redirect follow)</td>
+            <td>Broken links — <span class="val">7 of 143</span></td>
+            <td class="std">number · target 0</td>
+            <td>HTTP status classes (4xx vs 5xx) are a natural two-band split</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">seo.soft-404</span></td>
+            <td>Snurra soft-404 heuristic</td>
+            <td>Soft-404 pages — <span class="val">3 pages</span></td>
+            <td class="std">number · target 0</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">seo.redirect-chains</span></td>
+            <td>Snurra link scanner</td>
+            <td>Redirect hops — <span class="val">3 hops</span></td>
+            <td class="std">number · ≤1 hop</td>
+            <td>Google stops following past ~5 hops — a de-facto second threshold</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.sitemap-validity</span></td>
+            <td>Snurra fetch + XML parse</td>
+            <td>Share of sitemap probes that parse, via <code>shareCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td>sitemaps.org: 50 MB / 50 000 URL caps are hard second thresholds</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.robots-meta</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>robots meta value — <span class="val">noindex,nofollow</span></td>
+            <td class="std">boolean</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.robots-txt</span></td>
+            <td>Snurra HTTP fetch</td>
+            <td>/robots.txt reachable — <span class="val">404</span></td>
+            <td class="std">boolean</td>
+            <td class="none">RFC 9309 — binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.sitemap</span></td>
+            <td>Snurra HTTP fetch</td>
+            <td>sitemap.xml discoverable — <span class="val">not found</span></td>
+            <td class="std">boolean</td>
+            <td class="none">sitemaps.org — binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.x-robots-tag</span></td>
+            <td>Snurra HTTP headers</td>
+            <td>Header vs meta conflict — <span class="val">x-robots-tag=noindex; robots=index</span></td>
+            <td class="std">boolean</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.robots-rules</span></td>
+            <td>Snurra robots parser</td>
+            <td>Route blocked — <span class="val">/pricing blocked by Disallow: /p</span></td>
+            <td class="std">boolean</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">SEO — metadata (10)</h3>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a">
+            <td><span class="k">seo.title</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Title length — <span class="val">"Home | Acme…" (72 chars)</span></td>
+            <td class="std">number · 30–60 chars</td>
+            <td>No formal standard; SEO-tool convention (30–60 chars ≈ 580 px SERP width)</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">seo.meta-description</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Description length — <span class="val">210 chars</span></td>
+            <td class="std">number · 120–160 chars</td>
+            <td>Same convention (~155–160 chars before truncation)</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">seo.title-duplicates</span></td>
+            <td>Snurra run-scoped aggregation</td>
+            <td>Duplicate title groups — <span class="val">4 groups</span></td>
+            <td class="std">number · target 0</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">seo.meta-description-duplicates</span></td>
+            <td>Snurra run-scoped aggregation</td>
+            <td>Duplicate description groups — <span class="val">6 groups</span></td>
+            <td class="std">number · target 0</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.metadata-completeness</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Composite — <span class="val">title=yes; description=no; h1=yes; alt coverage=70%</span>, via
+              <code>thresholdCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.anchor-text</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Low-quality anchors ("click here"), via <code>countCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.h1</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>H1 count — <span class="val">3 H1s</span> / <span class="val">0 H1s</span></td>
+            <td class="std drift">boolean — count available</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.heading-outline</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>H1 count + heading-level skips — <span class="val">2 H1</span></td>
+            <td class="std drift">boolean — count available</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.charset</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>charset declared — <span class="val">absent</span></td>
+            <td class="std">boolean</td>
+            <td class="none">HTML spec — binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.viewport</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>viewport meta present — <span class="val">absent</span></td>
+            <td class="std">boolean</td>
+            <td class="none">binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">SEO — canonical &amp; international (6)</h3>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="b">
+            <td><span class="k">seo.hreflang</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Locale alternates + per-entry validity — <span class="val">6 locale alternates</span></td>
+            <td class="std drift">boolean — count available</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.canonical</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Canonical present / self-referencing — <span class="val">https://acme.com/</span></td>
+            <td class="std">boolean</td>
+            <td class="none">binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.canonical-target-health</span></td>
+            <td>Snurra DOM + link verdict</td>
+            <td>Canonical target status — <span class="val">301 · https://acme.com/home</span></td>
+            <td class="std">boolean</td>
+            <td>HTTP status class is a graded signal already fetched, but unused for the verdict</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.canonical-integrity</span></td>
+            <td>Snurra DOM + HTTP headers</td>
+            <td>Canonical vs robots conflict — <span class="val">canonical=…; robots=noindex</span></td>
+            <td class="std">boolean</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.canonical-regional</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Canonical stays in-region — <span class="val">https://acme.de/</span></td>
+            <td class="std">boolean</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.hreflang-x-default</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>x-default present — <span class="val">4 alternates, no x-default</span></td>
+            <td class="std">boolean</td>
+            <td class="none">binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">SEO — structured data (7)</h3>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="b">
+            <td><span class="k">seo.open-graph</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Share of the 5 core OG tags — <span class="val">3 of 5</span> = 60%, via
+              <code>shareCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td>Open Graph protocol splits required vs optional properties — two levels</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.twitter-card</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Share of the 3 Twitter tags after og:* fallback — <span class="val">Missing: twitter:image</span></td>
+            <td class="std drift">boolean — drift</td>
+            <td>X card spec: required vs optional</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.structured-data</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Share of JSON-LD blocks that parse — <span class="val">2 of 3 valid</span></td>
+            <td class="std drift">boolean — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.share-preview</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Share of the 4 share fields — <span class="val">Missing: image, url</span></td>
+            <td class="std drift">boolean — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.schema-required-fields</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Avg required-field coverage — <span class="val">Present: 2/3</span>, via
+              <code>thresholdCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td>schema.org / Google: required vs recommended fields — two levels</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">seo.rich-result-readiness</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>Same coverage %, computed then <strong>discarded</strong> — returns
+              <code>fail(null, …)</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td>Google Rich Results Test grades Error / Warning / Valid — three levels</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">seo.schema-presence</span></td>
+            <td>Snurra DOM snapshot</td>
+            <td>≥1 valid JSON-LD block — <span class="val">3 block(s), 0 valid</span></td>
+            <td class="std">boolean</td>
+            <td class="none">binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Performance — Core Web Vitals (5)</h3>
+    <p class="lede">The only group where Snurra's target and a published external grading scale both exist. Google
+      defines <strong>three</strong> bands, not four — a fourth "critical" tier above the poor threshold would be
+      Snurra's own invention, with no upstream authority behind it.</p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a c">
+            <td><span class="k">perf.lcp</span><span class="t">Largest Contentful Paint</span></td>
+            <td>Google PSI — Lighthouse lab</td>
+            <td><span class="val">3 400 ms</span></td>
+            <td class="std">number · ≤2.5 s</td>
+            <td><strong>Google CWV:</strong> ≤2.5 s good · ≤4.0 s needs improvement · &gt;4.0 s poor</td>
+            <td class="c"><span class="chip chip-a">A</span> <span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="a c">
+            <td><span class="k">perf.cls</span><span class="t">Cumulative Layout Shift</span></td>
+            <td>Google PSI — Lighthouse lab</td>
+            <td><span class="val">0.184</span></td>
+            <td class="std">number · ≤0.1</td>
+            <td><strong>Google CWV:</strong> ≤0.1 · ≤0.25 · &gt;0.25</td>
+            <td class="c"><span class="chip chip-a">A</span> <span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="a c">
+            <td><span class="k">perf.inp</span><span class="t">Interaction to Next Paint</span></td>
+            <td>Google PSI — CrUX field only</td>
+            <td><span class="val">320 ms</span> (null on low-traffic origins)</td>
+            <td class="std">number · ≤200 ms</td>
+            <td><strong>Google CWV:</strong> ≤200 ms · ≤500 ms · &gt;500 ms</td>
+            <td class="c"><span class="chip chip-a">A</span> <span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="a c">
+            <td><span class="k">perf.fcp</span><span class="t">First Contentful Paint</span></td>
+            <td>Google PSI — Lighthouse lab</td>
+            <td><span class="val">2 100 ms</span></td>
+            <td class="std">number · ≤1.8 s</td>
+            <td><strong>Google:</strong> ≤1.8 s · ≤3.0 s · &gt;3.0 s</td>
+            <td class="c"><span class="chip chip-a">A</span> <span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="a c">
+            <td><span class="k">perf.ttfb</span><span class="t">Time to First Byte</span></td>
+            <td>Google PSI — <code>server-response-time</code> audit</td>
+            <td><span class="val">1 250 ms</span></td>
+            <td class="std">number · ≤800 ms</td>
+            <td><strong>Google:</strong> ≤0.8 s · ≤1.8 s · &gt;1.8 s</td>
+            <td class="c"><span class="chip chip-a">A</span> <span class="chip chip-c">C</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Performance — page weight, assets, infrastructure, images, third parties (27)</h3>
+    <p class="lede">All measured by Snurra's own Playwright network recorder or image audit — no vendor grade exists.
+      Note that six of these are already banded, at read time, by the dashboard, using thresholds the worker has never
+      seen.</p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a">
+            <td><span class="k">perf.page-weight</span></td>
+            <td>Playwright network recorder</td>
+            <td>Total transfer — <span class="val">3.2 MB</span></td>
+            <td class="std">number · ≤1.5 MB</td>
+            <td>Dashboard already bands ≤3 MB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.request-count</span></td>
+            <td>Playwright network recorder</td>
+            <td><span class="val">87 requests</span></td>
+            <td class="std">number · ≤50</td>
+            <td>Dashboard already bands ≤100 → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.asset-images</span></td>
+            <td>Playwright network recorder</td>
+            <td>Image bytes — <span class="val">2.4 MB</span></td>
+            <td class="std">number · ≤1 MB</td>
+            <td>Dashboard already bands ≤2 MB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.asset-js</span></td>
+            <td>Playwright network recorder</td>
+            <td>JS bytes — <span class="val">820 KB</span></td>
+            <td class="std">number · ≤500 KB</td>
+            <td>Dashboard already bands ≤1 MB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.asset-css</span></td>
+            <td>Playwright network recorder</td>
+            <td>CSS bytes — <span class="val">180 KB</span></td>
+            <td class="std">number · ≤100 KB</td>
+            <td>Dashboard already bands ≤250 KB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.asset-fonts</span></td>
+            <td>Playwright network recorder</td>
+            <td>Font bytes — <span class="val">340 KB</span></td>
+            <td class="std">number · ≤200 KB</td>
+            <td>Dashboard already bands ≤500 KB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.asset-videos</span></td>
+            <td>Playwright network recorder</td>
+            <td>Video bytes — <span class="val">4.1 MB</span></td>
+            <td class="std">number · ≤2 MB</td>
+            <td>Dashboard already bands ≤5 MB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.asset-third-party-scripts</span></td>
+            <td>Playwright network recorder</td>
+            <td>Third-party script bytes — <span class="val">760 KB</span></td>
+            <td class="std">number · ≤500 KB</td>
+            <td>Dashboard already bands ≤1 MB → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.http-version</span></td>
+            <td>Playwright network recorder</td>
+            <td><span class="val">62% modern protocol</span> (h2/h3 share)</td>
+            <td class="std">percentage · ≥80%</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.dns-lookup-time</span></td>
+            <td>Playwright resource timing</td>
+            <td><span class="val">240 ms</span></td>
+            <td class="std">number · ≤100 ms</td>
+            <td>Dashboard already bands ≤300 ms → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.ssl-handshake-time</span></td>
+            <td>Playwright resource timing</td>
+            <td><span class="val">480 ms</span></td>
+            <td class="std">number · ≤300 ms</td>
+            <td>Dashboard already bands ≤600 ms → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.oversized-images</span></td>
+            <td>Snurra image audit</td>
+            <td>Bytes wasted on oversized images — <span class="val">3 oversized</span></td>
+            <td class="std">number · ≤500 KB</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.responsive-images</span></td>
+            <td>Snurra image audit</td>
+            <td>Share with srcset/sizes — <span class="val">74%</span></td>
+            <td class="std">percentage · ≥90%</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">perf.third-party-impact</span></td>
+            <td>Playwright network recorder</td>
+            <td>Third-party domains — <span class="val">11 domains</span></td>
+            <td class="std">number · ≤5</td>
+            <td>Dashboard already bands ≤15 → warning</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.largest-asset</span></td>
+            <td>Playwright network recorder</td>
+            <td>Largest single asset in bytes, via <code>thresholdCloseness</code></td>
+            <td class="std drift">string — drift</td>
+            <td>Dashboard already bands &lt;1 MB → warning</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.compression</span></td>
+            <td>Playwright network recorder</td>
+            <td>Uncompressed compressible responses — <span class="val">12 uncompressed</span>, via
+              <code>countCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td>Dashboard already bands ≤3 → warning</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.cache-headers</span></td>
+            <td>Playwright network recorder</td>
+            <td>Static assets with no cache policy — <span class="val">9 missing</span></td>
+            <td class="std drift">boolean — drift</td>
+            <td>Dashboard already bands ≤3 → warning</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.cdn-detection</span></td>
+            <td>Playwright network recorder</td>
+            <td><span class="val">45% via CDN</span> — the code's own threshold is ≥80%</td>
+            <td class="std drift">boolean — drift (code is a percentage)</td>
+            <td>Dashboard already bands &lt;80% → warning</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.image-optimization</span></td>
+            <td>Snurra image audit</td>
+            <td>Legacy-format images — <span class="val">14 legacy</span>, via <code>countCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.lazy-loading</span></td>
+            <td>Snurra image audit</td>
+            <td>Eager below-fold images — <span class="val">8 eager</span>, via <code>countCloseness</code></td>
+            <td class="std drift">boolean — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">perf.gtm-impact</span><span class="t">and ga4, meta-pixel, hubspot, hotjar,
+                cookieyes, sfmc — 7 identical checks</span></td>
+            <td>Playwright network recorder</td>
+            <td>Vendor script count + bytes against a 2-script / 100 KB budget —
+              <span class="val">5 scripts / 340 KB</span>; closeness is the worse of the two dimensions</td>
+            <td class="std drift">string, no target — drift</td>
+            <td class="none">none</td>
+            <td class="c"><span class="chip chip-b">B</span> <span class="chip chip-b">×7</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Security (9) — every one vendor-graded</h3>
+    <p class="lede">ImmuniWeb's Website Security Test returns an overall <strong>grade A+…F</strong>, a
+      <strong>score 0–100</strong>, and a per-area <strong>severity level</strong> (<code>lvl</code>: 1 = OK, 2–3 =
+      issue, 4 = informational). The adapter maps grade and score into <code>WebSecurityResult</code> — and no check
+      reads them, no column stores them. Every area verdict is flattened to <code>lvl &lt;= 1</code>.</p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="c">
+            <td><span class="k">security.response-headers</span></td>
+            <td>ImmuniWeb Website Security Test</td>
+            <td><code>summary.headers.lvl</code> — <span class="val">lvl 3</span> → flattened to fail</td>
+            <td class="std">boolean</td>
+            <td><strong>4-level <code>lvl</code></strong> + overall grade A+…F + score 0–100, all discarded</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">security.header-correctness</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>summary.csp.lvl</code> — CSP unsafe-inline / wildcard, HSTS max-age</td>
+            <td class="std">boolean</td>
+            <td><strong>4-level <code>lvl</code></strong>, discarded</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">security.cookie-flags</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>summary.cookies.lvl</code> — Secure / HttpOnly / SameSite</td>
+            <td class="std">boolean</td>
+            <td><strong>4-level <code>lvl</code></strong>, discarded</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">security.http-methods</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>http_verbs</code> per-method severity code — <span class="val">TRACE …[3]</span>; the check
+              only asks "is any code 3?"</td>
+            <td class="std">boolean</td>
+            <td><strong>3-level per-method code [1]–[3]</strong>, collapsed</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">security.dnssec</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>summary.dnssec.lvl</code></td>
+            <td class="std">boolean</td>
+            <td><strong>4-level <code>lvl</code></strong>, discarded</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">security.sri</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>summary.sri.lvl</code> — subresource integrity on external scripts</td>
+            <td class="std">boolean</td>
+            <td><strong>4-level <code>lvl</code></strong>, discarded</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">security.cve</span></td>
+            <td>ImmuniWeb (API key required)</td>
+            <td><code>summary.software.lvl</code> — null on anonymous calls, so the check is N/A without a key</td>
+            <td class="std">boolean</td>
+            <td><strong>4-level <code>lvl</code></strong>; underlying CVEs carry CVSS scores</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">security.pci-dss</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>compliance_pci_dss</code> — a genuine vendor boolean</td>
+            <td class="std">boolean</td>
+            <td class="none">PCI-DSS 4.0 quick-scan — pass/fail by design</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">security.gdpr</span></td>
+            <td>ImmuniWeb</td>
+            <td><code>compliance_gdpr</code> — a genuine vendor boolean</td>
+            <td class="std">boolean</td>
+            <td class="none">pass/fail by design</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Availability (8)</h3>
+    <p class="lede">Site24x7 publishes a <strong>four-state monitor status</strong> — DOWN(0), UP(1), TROUBLE(2),
+      CRITICAL(3). <code>upOf()</code> maps UP→pass, DOWN→fail and sends TROUBLE and CRITICAL to
+      <em>not-applicable</em>, with a documented rationale ("not our threshold to enforce"). That is a graded scale
+      the code deliberately declines — the decision to revisit first under a graded model.</p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a">
+            <td><span class="k">availability.uptime-sla</span></td>
+            <td>Site24x7 availability report (30 d)</td>
+            <td><span class="val">99.42%</span></td>
+            <td class="std">number · ≥99.9%</td>
+            <td>SLA "nines" convention — 99.9 / 99 / 95 is an industry-standard ladder</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">availability.uptime-sla-7d</span></td>
+            <td>Site24x7 availability report (7 d)</td>
+            <td><span class="val">97.80%</span></td>
+            <td class="std">number · ≥99.9%</td>
+            <td>Same ladder, on the window that actually reacts to an outage</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">availability.response-time</span></td>
+            <td>Site24x7 URL monitor</td>
+            <td><span class="val">4 200 ms</span> (ceiling is env-configurable, default 3 000)</td>
+            <td class="std">number · ≤3 000 ms</td>
+            <td>Site24x7's own TROUBLE state is exactly a soft threshold breach</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">availability.ssl-expiry</span></td>
+            <td>Site24x7 SSL_CERT monitor</td>
+            <td><span class="val">12 days</span></td>
+            <td class="std">number · ≥30 days</td>
+            <td>CA/Browser Forum practice + the 30 / 14 / 7-day renewal escalation convention</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">availability.domain-expiry</span></td>
+            <td>Site24x7 DOMAINEXPIRY monitor</td>
+            <td><span class="val">38 days</span></td>
+            <td class="std">number · ≥60 days</td>
+            <td>Registrar grace/redemption periods form a natural ladder</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">availability.homepage-uptime</span></td>
+            <td>Site24x7 URL monitor</td>
+            <td>Monitor status — <span class="val">TROUBLE(2)</span> currently reads as N/A, not as a failure</td>
+            <td class="std">boolean</td>
+            <td><strong>4-state DOWN / UP / TROUBLE / CRITICAL</strong>, two states deliberately dropped</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">availability.ssl-validity</span></td>
+            <td>Site24x7 SSL_CERT monitor</td>
+            <td>Trust chain / hostname / revocation — <span class="val">invalid</span></td>
+            <td class="std">boolean</td>
+            <td class="none">a browser either warns or it does not — binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">availability.dns-resolution</span></td>
+            <td>Site24x7 DNS monitor</td>
+            <td>Host resolves and matches its expected record</td>
+            <td class="std">boolean</td>
+            <td class="none">binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">CMS maintenance (9) — where the graded model already ships</h3>
+    <p class="lede">The four <code>cms.vuln-*</code> checks band published vulnerabilities by
+      <strong>CVSS v3.1</strong> — 9.0–10 critical, 7.0–8.9 major, 4.0–6.9 minor, below that informational. This is
+      exactly the model under discussion, already live, built as four checks rather than one check with a variable
+      severity.</p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th><th>Tool</th><th>What it measures · example</th><th>Declared standard</th>
+            <th>Upstream grading scale</th><th>Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-c="a">
+            <td><span class="k">cms.vuln-critical</span></td>
+            <td>WP Umbrella (Patchstack advisories)</td>
+            <td>Vulnerabilities with <span class="val">CVSS 9.0–10.0</span> — e.g. 2</td>
+            <td class="std">number · target 0</td>
+            <td><strong>CVSS v3.1 — a 5-band global standard, already applied</strong></td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">cms.vuln-major</span></td>
+            <td>WP Umbrella</td>
+            <td><span class="val">CVSS 7.0–8.9</span> — e.g. 5</td>
+            <td class="std">number · target 0</td>
+            <td><strong>CVSS v3.1</strong></td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">cms.vuln-minor</span></td>
+            <td>WP Umbrella</td>
+            <td><span class="val">CVSS 4.0–6.9</span> — e.g. 11</td>
+            <td class="std">number · target 0</td>
+            <td><strong>CVSS v3.1</strong></td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">cms.vuln-informational</span></td>
+            <td>WP Umbrella</td>
+            <td><span class="val">CVSS &lt;4.0</span> or unscored — e.g. 3</td>
+            <td class="std">number · target 0</td>
+            <td><strong>CVSS v3.1</strong></td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">cms.plugins-current</span></td>
+            <td>WP Umbrella</td>
+            <td>Outdated plugins — <span class="val">8 plugins</span>, each with installed vs latest version</td>
+            <td class="std">number · target 0</td>
+            <td>Semver major/minor/patch gap is derivable from the versions already returned</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="a">
+            <td><span class="k">cms.themes-current</span></td>
+            <td>WP Umbrella</td>
+            <td>Outdated themes — <span class="val">2 themes</span></td>
+            <td class="std">number · target 0</td>
+            <td>Same version gap available</td>
+            <td class="c"><span class="chip chip-a">A</span></td>
+          </tr>
+          <tr data-c="b">
+            <td><span class="k">cms.core-current</span></td>
+            <td>WP Umbrella</td>
+            <td><code>coreUpToDate</code> boolean, but <span class="val">6.4.2 vs 6.7.1</span> is also returned</td>
+            <td class="std drift">boolean — versions available</td>
+            <td>WordPress security-release policy grades by branch age</td>
+            <td class="c"><span class="chip chip-b">B</span></td>
+          </tr>
+          <tr data-c="c">
+            <td><span class="k">cms.php-supported</span></td>
+            <td>WP Umbrella</td>
+            <td><code>phpSupported</code> — <span class="val">PHP 8.0</span></td>
+            <td class="std">boolean</td>
+            <td>The contract also carries <code>phpSecure</code>, a second level nothing reads — PHP's own
+              lifecycle is <strong>active / security-only / EOL</strong>, three bands</td>
+            <td class="c"><span class="chip chip-c">C</span></td>
+          </tr>
+          <tr data-c="d">
+            <td><span class="k">cms.debug-disabled</span></td>
+            <td>WP Umbrella</td>
+            <td>Debug flag enabled on production</td>
+            <td class="std">boolean</td>
+            <td class="none">binary</td>
+            <td class="c"><span class="chip chip-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sec">The 69 axe-core rules</h2>
+      <span class="sec-meta">All class C</span>
+    </div>
+    <p class="lede">Every active <code>a11y.axe.*</code> check runs one axe-core rule and returns
+      <code>findings.length === 0 ? pass() : fail(null, …)</code>. Two graded signals are available on every one of
+      them and neither reaches the score: the <strong>violation node count</strong> (how many elements fail — 1 vs 200
+      is currently the same verdict), and axe-core's own <strong><code>impact</code></strong> —
+      <em>minor / moderate / serious / critical</em> — which the scanner already captures per node
+      (<code>a11y.ts:88</code>) and carries into <code>meta.impact</code> on each finding.</p>
+    <p class="lede">The catalog severity shown below is hand-curated in <code>a11yAxeRuleMeta.ts</code> and marked
+      "PRESERVED from the pre-recategorization scheme so scoring is unchanged" — it is <em>not</em> derived from axe's
+      impact, so the two scales exist side by side and can disagree. The generator reads axe's WCAG tags for
+      <code>level</code> but never reads <code>impact</code>.</p>
+    <div class="axe-grid">
+      <div class="axe-cell"><span class="r">area-alt</span><span class="n">Image map links are labelled</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">aria-allowed-attr</span><span class="n">Screen reader details are supported</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-braille-equivalent</span><span class="n">Braille labels have text versions</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-command-name</span><span class="n">Interactive controls are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-conditional-attr</span><span class="n">Screen reader settings match elements</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-deprecated-role</span><span class="n">No outdated screen reader types</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-hidden-body</span><span class="n">Page stays visible to screen readers</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-hidden-focus</span><span class="n">Hidden items skip keyboard focus</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">aria-input-field-name</span><span class="n">Input fields are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-meter-name</span><span class="n">Meters are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-progressbar-name</span><span class="n">Progress bars are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-prohibited-attr</span><span class="n">Labels used only where allowed</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-required-attr</span><span class="n">Screen reader details are complete</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-required-children</span><span class="n">Menus and lists are complete</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-required-parent</span><span class="n">Grouped items sit correctly</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-roledescription</span><span class="n">Custom names used correctly</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-roles</span><span class="n">Screen reader types are valid</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-toggle-field-name</span><span class="n">Toggles are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-tooltip-name</span><span class="n">Tooltips are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-valid-attr</span><span class="n">Screen reader details use valid names</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">aria-valid-attr-value</span><span class="n">Screen reader details use valid values</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">audio-caption</span><span class="n">Audio has captions or a transcript</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">autocomplete-valid</span><span class="n">Form fields autofill correctly</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">avoid-inline-spacing</span><span class="n">Text spacing can be adjusted</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">blink</span><span class="n">No blinking text</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">button-name</span><span class="n">Buttons are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">bypass</span><span class="n">Skip to main content</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">color-contrast</span><span class="n">Colour contrast</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">css-orientation-lock</span><span class="n">Works in portrait and landscape</span><span class="s s-informational">informational</span></div>
+      <div class="axe-cell"><span class="r">definition-list</span><span class="n">Definition lists are structured correctly</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">dlitem</span><span class="n">Definition entries sit in a list</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">document-title</span><span class="n">Page has a title</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">duplicate-id-aria</span><span class="n">Labels link to the right control</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">form-field-multiple-labels</span><span class="n">Form fields have one label</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">frame-focusable-content</span><span class="n">Embedded content stays reachable</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">frame-title</span><span class="n">Embedded frames are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">frame-title-unique</span><span class="n">Embedded frames have distinct names</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">html-has-lang</span><span class="n">Page declares its language</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">html-lang-valid</span><span class="n">Page language is valid</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">html-xml-lang-mismatch</span><span class="n">Language settings agree</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">image-alt</span><span class="n">Images have text descriptions</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">input-button-name</span><span class="n">Form buttons are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">input-image-alt</span><span class="n">Image buttons are labelled</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">label</span><span class="n">Form fields are labelled</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">label-content-name-mismatch</span><span class="n">Labels match visible text</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">link-in-text-block</span><span class="n">Links stand out from text</span><span class="s s-informational">informational</span></div>
+      <div class="axe-cell"><span class="r">link-name</span><span class="n">Links are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">list</span><span class="n">Lists are structured correctly</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">listitem</span><span class="n">List items sit in a list</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">marquee</span><span class="n">No scrolling text</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">meta-refresh</span><span class="n">Pages do not refresh automatically</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">meta-viewport</span><span class="n">Zoom is allowed</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">nested-interactive</span><span class="n">Controls are kept separate</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">no-autoplay-audio</span><span class="n">No unexpected autoplay sound</span><span class="s s-informational">informational</span></div>
+      <div class="axe-cell"><span class="r">object-alt</span><span class="n">Embedded media has a text description</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">p-as-heading</span><span class="n">Proper headings are used</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">role-img-alt</span><span class="n">Graphics have text descriptions</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">scrollable-region-focusable</span><span class="n">Scrolling areas work with keyboard</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">select-name</span><span class="n">Dropdowns are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">server-side-image-map</span><span class="n">Image maps work with a keyboard</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">summary-name</span><span class="n">Expandable sections are labelled</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">svg-img-alt</span><span class="n">Vector graphics have text descriptions</span><span class="s s-major">major</span></div>
+      <div class="axe-cell"><span class="r">table-fake-caption</span><span class="n">Tables use real captions</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">target-size</span><span class="n">Tap targets are big enough</span><span class="s s-critical">critical</span></div>
+      <div class="axe-cell"><span class="r">td-has-header</span><span class="n">Table cells have headings</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">td-headers-attr</span><span class="n">Cells point to valid headings</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">th-has-data-cells</span><span class="n">Table headings describe data</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">valid-lang</span><span class="n">Phrase languages are valid</span><span class="s s-minor">minor</span></div>
+      <div class="axe-cell"><span class="r">video-caption</span><span class="n">Videos have captions</span><span class="s s-major">major</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sec">What the register implies</h2>
+      <span class="sec-meta">Consequences for a graded model</span>
+    </div>
+    <ol class="findings">
+      <li>
+        <div>
+          <h4>Coverage is not the constraint</h4>
+          <p>68 of the 97 hand-authored checks already carry a magnitude the engine computes, and 83 checks receive an
+            external grade from the tool that measures them. A graded model would leave only 20 checks on a static
+            severity — and those are the presence facts where a static severity is correct anyway. Whatever makes this
+            change hard, it is not the number of checks that can support it.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>The first work item is a catalog audit, not a schema change</h4>
+          <p>30 checks declare <code>boolean</code> or <code>string</code> while their <code>run()</code> computes a
+            percentage, a count or a byte total. <code>perf.cdn-detection</code> is the clearest case: the code passes
+            at ≥80% and the catalog declares a boolean with no target at all. Bands cannot be authored on top of a
+            standard that misdescribes what the check measures, so <code>checks.standard</code> has to be made true
+            first — and that is a seed-only change, no migration.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Grading is not one decision — it is four different data sources</h4>
+          <p>Class A bands are Snurra's to choose. Class B needs the catalog corrected first. Class C means adopting a
+            scale someone else already defines, which is both cheaper and more defensible — but it means the band
+            thresholds are <em>not</em> user-editable in Preferences without diverging from the vendor. These want
+            different UI and different governance; a single "band editor" would flatten a real distinction.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>A uniform four-band ladder exceeds what the source standards define</h4>
+          <p>A scheme like "LCP: pass &lt;2.5 s, minor 2.5–4, major 4–9, critical &gt;9" maps cleanly onto Google's
+            first two thresholds — 2.5 s and 4.0 s. The 9 s boundary has no upstream authority: Google defines three
+            bands and stops at <em>poor</em>.</p>
+          <p>The same mismatch runs through every source. axe-core gives four impact levels with no numeric axis; CVSS
+            gives five bands; ImmuniWeb's <code>lvl</code> gives four; Site24x7's monitor status gives four. Adopting
+            external scales means accepting a <strong>per-source band count</strong> — three for Core Web Vitals, four
+            for accessibility, five for vulnerabilities — rather than one global ladder. Forcing them into a single
+            four-rung ladder means inventing thresholds no standard backs.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Three graded signals are already being thrown away at the adapter</h4>
+          <p>ImmuniWeb's overall grade (A+…F) and score (0–100) are mapped into <code>WebSecurityResult</code> and
+            read by nothing. Google PSI's Lighthouse performance score is requested on every call and never persisted,
+            as is CrUX's own <code>FAST / AVERAGE / SLOW</code> category per metric — the adapter reads only
+            <code>percentile</code>. Site24x7's TROUBLE and CRITICAL states are explicitly dropped to N/A.</p>
+          <p>Recovering these costs no extra vendor calls and no extra latency. It is the cheapest grading you can buy.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Side-finding: a dead typed column</h4>
+          <p><code>results_accessibility_wcag.axe_violation_count</code> is written from the results of
+            <code>a11y.axe</code> — the aggregate check, which is <strong>inactive</strong> (all 69 live checks are
+            the per-rule <code>a11y.axe.*</code> ids). Its adapter reads a key that is never populated, so the column
+            records 0 for every route. Per-rule violation counts exist only inside the <code>check_results</code>
+            jsonb, which the finalizer does not read. Worth confirming against a recent run before relying on that
+            table for anything.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <p class="foot">Counts derived by loading <code>CATALOG_CHECKS</code> directly (207 authored, 166 active) and reading
+    every check implementation, collector and integration adapter on
+    <code>releases/2026-08-28-prod-deploy</code>. Class assignments reflect what the code does today, not what the
+    catalog claims. Example values are representative, not measured from a specific run.</p>
+</div>
+
+<script>
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("button.f"));
+    var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr[data-c]"));
+
+    function apply(filter) {
+      rows.forEach(function (row) {
+        var classes = (row.getAttribute("data-c") || "").split(/\s+/);
+        var show = filter === "all" || classes.indexOf(filter) !== -1;
+        row.classList.toggle("hidden", !show);
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-f") === filter));
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-f")); });
+    });
+  })();
+</script>
+
+</body>
+</html>
