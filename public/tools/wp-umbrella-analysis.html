@@ -263,7 +263,7 @@
     </div>
     <p class="sub">WP&nbsp;Umbrella is a <b>WordPress maintenance &amp; monitoring platform</b> for agencies running fleets of WordPress sites. You install its <b>free plugin</b> on each site and it monitors <b>uptime, SSL &amp; domain status, response time, PHP errors</b>, tracks <b>core/plugin/theme updates</b> and <b>known vulnerabilities</b> (Patchstack), runs <b>backups</b>, scans for <b>broken links &amp; images</b>, and produces white‑label <b>maintenance reports</b>. It exposes a <b>Bearer‑token public REST API</b> that reads back your projects' maintenance data — but only for the WordPress sites you own and have onboarded. This page maps its capabilities, how it could slot into Snurra's worker, what it costs, and — held to a strict 100%‑certain bar — precisely which feasibility‑catalog checks it can cover.</p>
     <div class="meta">
-      <span><b>Prepared:</b> 29 Jul 2026</span>
+      <span><b>Prepared:</b> 29 Jul 2026 · <b>revised</b> 18 Aug 2026</span>
       <span><b>Use case:</b> WordPress-fleet uptime / SSL / maintenance monitoring for the Snurra Site Audit</span>
       <span><b>Catalog:</b> feasibility‑app · 217 checks</span>
     </div>
@@ -312,16 +312,16 @@
 
     <div class="tabpane" data-pane="auto">
       <div class="grid g3">
-        <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Public REST API</h3><p>Base <code>https://public-api.wp-umbrella.com</code>. Read your <b>maintenance data programmatically</b> — resources seen in the official Postman collection: <b>Me</b>, <b>Projects</b> (sites), <b>Vulnerabilities</b>. It reads out your fleet's data; it is not a scan-trigger API.</p><span class="tag">JSON</span><span class="tag">read-out</span></div>
+        <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Public REST API</h3><p>Base <code>https://public-api.wp-umbrella.com</code>. Read your <b>maintenance data programmatically</b>. <b>18 documented operations</b> (official OpenAPI 3.0 spec) across <b>Projects</b>, <b>Broken links</b>, <b>Plugins/Themes</b>, <b>Vulnerabilities</b>, <b>Processes</b>, <b>Customers</b> and <b>Labels</b>. It reads out your fleet's stored data; it is not a scan-trigger API.</p><span class="tag">OpenAPI 3.0</span><span class="tag">18 endpoints</span><span class="tag">read-out</span></div>
         <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Auth — Bearer token</h3><p>Generate an <code>accessToken</code> on your <b>Profile page</b> ("Generate my token") and send it as a Bearer header. Requests are scoped by <code>projectId</code> for a given site.</p><span class="tag">Bearer</span><span class="tag">accessToken</span></div>
         <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4"/></svg></span>Plugin + WP REST API</h3><p>Each site is onboarded by installing the <b>free WP&nbsp;Umbrella plugin</b> and pasting an API key; the platform talks to the site over its <b>WordPress REST API</b>. Sites that block the WP REST API (Wordfence/Sucuri, HTTP-Basic-Auth) can fail to connect.</p><span class="tag">Plugin</span><span class="tag">Owned sites</span></div>
         <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12a8 8 0 018-8M20 12a8 8 0 01-8 8"/><path d="M12 8v4l3 2"/></svg></span>Webhooks &amp; scheduling</h3><p><b>Webhooks</b> are offered for advanced workflows/notifications, alongside scheduling for backups, updates, link checks and reports. Monitoring runs on the platform's own <b>2–30 min</b> cadence.</p><span class="tag">Webhooks</span><span class="tag">Scheduled</span></div>
-        <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Limits</h3><p><b>No site/project cap</b> ("unlimited sites, no hidden limits"). API <b>rate limits, concurrency and usage metering are not published</b> in the accessible docs — treat as UNVERIFIED and back off conservatively.</p><span class="tag">Unlimited sites</span><span class="tag">Rate limit ?</span></div>
-        <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M3 8l9-5 9 5"/></svg></span>Native integrations</h3><p><b>Slack</b> notifications, <b>Google Analytics</b>, and <b>Patchstack</b> (vulnerability data). The full developer reference lives at <code>developer.wp-umbrella.com</code> — <b>unreachable at time of writing</b> (expired TLS cert).</p><span class="tag">Slack · GA · Patchstack</span></div>
+        <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Limits</h3><p><b>No site/project cap</b> ("unlimited sites, no hidden limits"). API rate limit is <b>500 requests / 60 s</b> account-wide — verified live from the <code>RateLimit-Policy: 500;w=60</code> header. No documented concurrency cap; API calls are not separately metered or billed.</p><span class="tag">Unlimited sites</span><span class="tag">500 req / 60 s</span></div>
+        <div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M3 8l9-5 9 5"/></svg></span>Native integrations</h3><p><b>Slack</b> notifications, <b>Google Analytics</b>, and <b>Patchstack</b> (vulnerability data). The vendor also ships an official <b>Claude Code plugin</b> (<code>WP-Umbrella/umbrella-skill</code>) that bundles the OpenAPI spec. Note <code>developer.wp-umbrella.com</code> is <b>still unreachable</b> (expired TLS cert, re-checked 18&nbsp;Aug&nbsp;2026) — use the GitHub spec instead.</p><span class="tag">Slack · GA · Patchstack</span><span class="tag">OpenAPI on GitHub</span></div>
       </div>
       <div style="margin-top:14px" class="callout warn">
         <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></svg></span>
-        <div><h4>How Snurra could drive it — and the catch</h4><p>There is a real HTTP adapter here: <code>isConfigured()</code> gates on the <b>Bearer <code>accessToken</code></b>, <code>buildRequest()</code> reads <code>Projects</code> / <code>Vulnerabilities</code> for a <code>projectId</code>, <code>mapResponse()</code> maps the maintenance data. <b>But</b> it is <b>not URL-in</b>: the site must already be a WP&nbsp;Umbrella project with the plugin installed, so this only works for a <b>WordPress fleet Snurra (or its client) owns and onboards</b> — degrade to <code>not-applicable</code> for any site not in the account. The exact API JSON shapes are <b>unverified</b> (developer docs unreachable) — confirm against the live Postman collection before building.</p></div>
+        <div><h4>How Snurra could drive it — and the catch</h4><p>There is a real HTTP adapter here: <code>isConfigured()</code> gates on the <b>Bearer <code>accessToken</code></b>, <code>buildRequest()</code> reads <code>Projects</code> / <code>Vulnerabilities</code> for a <code>projectId</code>, <code>mapResponse()</code> maps the maintenance data. <b>But</b> it is <b>not URL-in</b>: the site must already be a WP&nbsp;Umbrella project with the plugin installed, so this only works for a <b>WordPress fleet Snurra (or its client) owns and onboards</b> — degrade to <code>not-applicable</code> for any site not in the account. <b>Second catch (18 Aug 2026):</b> now that the OpenAPI spec is verifiable, only <b>2 of the 6</b> catalog checks below are actually reachable over the API — the broken-link pair. SSL expiry, domain expiry and uptime percentage are dashboard/report features with <b>no corresponding API field</b>. See the coverage section.</p></div>
       </div>
     </div>
   </section>
@@ -360,7 +360,7 @@
       <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></svg></span>
       <div>
         <h4>Integration shape (owned-fleet, not URL-in)</h4>
-        <p>Mechanically it's a sync Bearer GET — <code>isConfigured()</code> gates on the <code>accessToken</code>, <code>mapResponse()</code> walks the <code>Projects</code> / <code>Vulnerabilities</code> data for a <code>projectId</code>. The constraint is the same as Cookiebot's: the target must already be <b>onboarded</b> (WP&nbsp;Umbrella plugin installed on a WordPress site you control), so it degrades to <code>not-applicable</code> for any site not in the account, and can't be pointed at a prospect's URL. Exact JSON field shapes are <b>unverified</b> (the developer docs site was unreachable) — confirm against the live Postman collection before building.</p>
+        <p>Mechanically it's a sync Bearer GET — <code>isConfigured()</code> gates on the <code>accessToken</code>, <code>mapResponse()</code> walks the <code>Projects</code> / <code>Vulnerabilities</code> data for a <code>projectId</code>. The constraint is the same as Cookiebot's: the target must already be <b>onboarded</b> (WP&nbsp;Umbrella plugin installed on a WordPress site you control), so it degrades to <code>not-applicable</code> for any site not in the account, and can't be pointed at a prospect's URL. JSON field shapes are now <b>verified</b> against the vendor's official OpenAPI 3.0 spec (18 Aug 2026); resolve the <code>projectId</code> from <code>GET /projects</code> by <code>source_domain</code>, and budget within <b>500 requests / 60 s</b>. The remaining catch is coverage, not mechanics: the API returns broken links, component versions, CVEs and update visual-regression diffs, but <b>no SSL-expiry, domain-expiry or uptime-percentage fields</b>.</p>
       </div>
     </div>
   </section>
@@ -369,24 +369,33 @@
   <section id="api">
     <div class="kicker">03 · Technical detail — API, auth, limits &amp; the plugin model</div>
     <h2>What integrating actually looks like</h2>
-    <p class="lead">Enough to scope an integration spike. Expand for detail — and note several figures are unverified because the developer docs site was unreachable:</p>
+    <p class="lead">Enough to scope an integration spike. Expand for detail. <b>Updated 18 Aug 2026:</b> the vendor now publishes its <b>official OpenAPI 3.0 spec</b> in the <code>WP-Umbrella/umbrella-skill</code> GitHub repo, so the endpoint catalog, JSON shapes and rate limit below are <b>verified</b> — earlier UNVERIFIED flags have been resolved.</p>
 
     <div class="acc open">
       <button>The public REST API — auth &amp; resources <span class="ar">▸</span></button>
       <div class="panel"><div class="inner">
-        Base <code>https://public-api.wp-umbrella.com</code>, JSON, <b>Bearer-token</b> auth. Generate the <code>accessToken</code> on your Profile page. It is a <b>read-out</b> of your fleet's maintenance data, scoped by <code>projectId</code>.
+        Base <code>https://public-api.wp-umbrella.com</code>, JSON, <b>HTTP Bearer</b> auth (<code>bearerAuth</code>, an OAuth2 token carrying the <code>public_api</code> scope). Generate the token at <b>Profile → Public API (for developers)</b> — this is an <i>account-level developer token</i>, <b>not</b> the dashboard↔plugin connection key that links a site. It is a <b>read-out</b> of your fleet's maintenance data, scoped by <code>projectId</code>.
         <div class="codeblock mono">
-# generate accessToken on the Profile page → "Generate my token"<br>
-# then read your projects (sites) and their vulnerabilities<br>
-curl https://public-api.wp-umbrella.com/projects \<br>
-&nbsp;&nbsp;-H "Authorization: Bearer $WPU_TOKEN"<br><br>
-curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/vulnerabilities \<br>
-&nbsp;&nbsp;-H "Authorization: Bearer $WPU_TOKEN"<br>
-# ↑ endpoint paths &amp; JSON shapes are indicative — the official<br>
-#   Postman collection lists resources Me / Projects / Vulnerabilities;<br>
-#   exact fields UNVERIFIED (developer.wp-umbrella.com unreachable, expired TLS)
+curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/broken-links \<br>
+&nbsp;&nbsp;-H "Authorization: Bearer $WP_UMBRELLA_TOKEN"<br><br>
+{<br>
+&nbsp;&nbsp;"code": "success",<br>
+&nbsp;&nbsp;"data": [{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"href": "https://example.com/broken-page",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"httpStatus": 404,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"isInternal": true,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"anchorText": "Click here",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"resourceType": "LINK",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"pageUrl": "https://example.com/source-page",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"pageHttpStatus": 200,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"lastCheckedAt": "2026-04-10T12:00:00.000Z"<br>
+&nbsp;&nbsp;}],<br>
+&nbsp;&nbsp;"links": { "pagination": { "first": "…?page=1&amp;per_page=10", "last": "…" } }<br>
+}<br>
+# 401 → {"status":401,"code":"unauthorized_request","message":"…"}
         </div>
-        Resources confirmed from the official Postman collection: <code>Me</code>, <code>Projects</code> (your onboarded sites), <code>Vulnerabilities</code>. The API's stated purpose is to "fetch maintenance data programmatically" for internal dashboards and notifications — <b>not</b> to trigger scans of arbitrary URLs. The full endpoint catalog and request/response JSON shapes live in the developer site / Postman docs and were <b>not verifiable</b> at time of writing.
+        <b>Full documented endpoint catalog (18 operations, OpenAPI 3.0):</b> <code>GET /projects</code>, <code>GET /projects/{id}</code>, <code>/projects/{id}/broken-links</code> (+ <code>POST …/broken-links/ignore</code>), <code>/projects/{id}/plugins</code> (+ <code>POST …/plugins/update</code>), <code>/projects/{id}/themes</code>, <code>/projects/{id}/vulnerabilities</code>, <code>/projects/{id}/tasks</code>, <code>/projects/{id}/processes</code>, <code>POST /projects/{id}/custom-works</code>, <code>POST /projects/{id}/database-optimization</code>, <code>GET /processes</code>, <code>GET/POST /customers</code>, <code>PUT /customers/{id}</code>, <code>GET/POST /labels</code>. Every response is wrapped as <code>{"code":"success","data":…}</code>; list endpoints paginate via <code>page</code>/<code>per_page</code> and return a <code>links.pagination</code> block.
+        <p style="margin:10px 0 0"><b>Note the API is not read-only</b> — it exposes mutating operations (plugin updates, DB optimization, ignoring a broken link). A Snurra adapter would use the <code>GET</code>s exclusively. The API's stated purpose is to "fetch maintenance data programmatically" for internal dashboards and notifications — it does <b>not</b> trigger scans of arbitrary URLs; <code>/vulnerabilities</code> returns <code>last_scan_date</code> and <code>scan_in_progress</code>, i.e. the last stored scan result.</p>
       </div></div>
     </div>
 
@@ -394,10 +403,10 @@ curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/vulnerabiliti
       <button>Limits, rate limiting &amp; freshness <span class="ar">▸</span></button>
       <div class="panel"><div class="inner">
         <div class="kv">
-          <code>Rate limit</code><span><b>Not published</b> in accessible docs — UNVERIFIED. Back off conservatively and cache.</span>
+          <code>Rate limit</code><span><b>500 requests per 60 s</b>, account-wide — VERIFIED live 18 Aug 2026 from the response header <code>RateLimit-Policy: 500;w=60</code> (and <code>RateLimit: limit=500, remaining=…, reset=…</code>). The unauthenticated root <code>GET /</code> also returns <code>{"data":{"status":"up","rate_limit":{"hit","remaining","reset_time"}}}</code>, so budget can be polled without spending a token.</span>
           <code>Sites / projects</code><span><b>No cap</b> — "unlimited sites, no hidden limits". Billing scales linearly per site, not by a plan tier.</span>
           <code>Monitoring freshness</code><span>Uptime/monitoring runs on WP&nbsp;Umbrella's own cadence, configurable <b>2–30 min</b>; the API reads the last stored state (it doesn't trigger a fresh check).</span>
-          <code>Concurrency / metering</code><span>No documented concurrency or usage-metering caps — UNVERIFIED.</span>
+          <code>Concurrency / metering</code><span>No concurrency cap or usage metering is documented in the OpenAPI spec — the only enforced limit is the 500/60&nbsp;s request budget above. API calls are <b>not</b> separately billed; cost is per onboarded site.</span>
         </div>
       </div></div>
     </div>
@@ -408,7 +417,7 @@ curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/vulnerabiliti
         <div class="kv">
           <code>Install</code><span>Each site is added by installing the <b>free WP&nbsp;Umbrella plugin</b> and pasting an API key generated in the dashboard — an <b>owned-site / agent-on-site</b> model.</span>
           <code>Transport</code><span>The platform communicates with each site over the site's <b>WordPress REST API</b>. Uptime pings the URL externally, but the site must still be onboarded first.</span>
-          <code>Failure modes</code><span>Sites behind <b>HTTP Basic Auth</b> or with security plugins (Wordfence / Sucuri / iThemes) that <b>block the WP REST API</b> can fail to connect.</span>
+          <code>Failure modes</code><span>Security plugins (Wordfence / Sucuri / iThemes) that <b>block the WP REST API</b>, or a host blocking WP&nbsp;Umbrella's IPs, stop a site connecting — whitelist their IP range first. Sites behind <b>HTTP Basic Auth</b> <i>do</i> connect if you enter the Basic-Auth username/password in the plugin alongside the key, but <b>uptime monitoring cannot work</b> on them (deactivate the monitor to avoid false alerts).</span>
           <code>Scope</code><span>WordPress only. Non-WordPress sites are out of scope entirely.</span>
         </div>
       </div></div>
@@ -418,7 +427,7 @@ curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/vulnerabiliti
       <button>Automation — webhooks, scheduling &amp; integrations <span class="ar">▸</span></button>
       <div class="panel"><div class="inner">
         <div class="kv">
-          <code>Webhooks</code><span>Offered for advanced workflows / notifications (exact payloads UNVERIFIED).</span>
+          <code>Webhooks</code><span>Offered for advanced workflows / notifications. <b>Payloads remain UNVERIFIED</b> — webhooks are described on the integrations page but are <b>not</b> part of the published OpenAPI spec, so no event list or schema is available.</span>
           <code>Scheduling</code><span>Backups, updates, broken-link checks and white-label reports can all be scheduled per site.</span>
           <code>Slack / GA</code><span>Native Slack notifications and a Google Analytics integration.</span>
           <code>Patchstack</code><span>Vulnerability &amp; (add-on) virtual-patching data comes from Patchstack.</span>
@@ -470,6 +479,13 @@ curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/vulnerabiliti
     <h2>Coverage — held to a 100%‑certain bar</h2>
     <p class="lead">A check is listed <b>only if</b> WP&nbsp;Umbrella can produce its verdict <b>deterministically</b> for an onboarded WordPress site — an up/down state, an SSL/domain expiry date, a broken-link result — <b>no human, AI-text or visual judgment</b>. Because WP&nbsp;Umbrella is a WordPress-fleet <em>maintenance</em> tool rather than a URL-in site scanner, catalog overlap is deliberately small; its real value is the net-new maintenance surface listed below. Every listed check also assumes the site is <b>onboarded</b> (plugin installed) — it can't run against an arbitrary URL.</p>
 
+    <div class="callout warn" style="margin:0 0 18px">
+      <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+      <div><h4>Product coverage vs. API-reachable coverage — read this before scoping</h4>
+      <p>The list below is what the <b>product</b> covers. Since the official OpenAPI spec became verifiable (18&nbsp;Aug&nbsp;2026) it is clear that <b>only 2 of these 6 are reachable over the public API</b> — the two broken-link checks, via <code>GET /projects/{id}/broken-links</code>.</p>
+      <p><b>SSL expiry, domain expiry and uptime percentage have no API field.</b> The vendor's features page does advertise "SSL certificate checks", "Domain expiration tracking" and uptime monitoring, but the spec exposes only <code>warnings.is_ssl</code> (a boolean — SSL on/off, <b>not</b> an expiry date), plus <code>is_currently_down</code>, <code>latest_downtime</code> and <code>latest_ping</code> (<b>no</b> 7/30-day percentage). Those verdicts live in the dashboard and the white-label reports only. Treat them as <b>not integrable</b> unless the vendor adds fields — each entry below is tagged accordingly.</p></div>
+    </div>
+
     <div class="filterbar">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mut2)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
@@ -512,26 +528,31 @@ curl https://public-api.wp-umbrella.com/projects/&lt;projectId&gt;/vulnerabiliti
   <section id="refs">
     <div class="kicker">08 · Sources</div>
     <h2>References</h2>
-    <p class="lead">WP&nbsp;Umbrella facts are from wp-umbrella.com, its support center (support.wp-umbrella.com) and pricing page, plus an independent review, gathered 29 Jul 2026. Several API details are flagged <b>UNVERIFIED</b> because the developer docs site (developer.wp-umbrella.com) was unreachable (expired TLS certificate) at time of writing. Check names are quoted verbatim from <code>feasibility-app/data/checks.ts</code> (the source behind checks‑catalog.vercel.app).</p>
+    <p class="lead">WP&nbsp;Umbrella facts are from wp-umbrella.com, its support center (support.wp-umbrella.com) and pricing page, plus an independent review, gathered 29 Jul 2026. <b>Revised 18 Aug 2026:</b> the API section is now sourced from the vendor's <b>official OpenAPI 3.0 spec</b>, published in the <code>WP-Umbrella/umbrella-skill</code> GitHub repo, and from live probes of <code>public-api.wp-umbrella.com</code> — the earlier UNVERIFIED flags on endpoints, JSON shapes and rate limits are resolved. The vendor's own docs host (developer.wp-umbrella.com) remains unreachable (expired TLS certificate, re-checked 18 Aug 2026). Check names are quoted verbatim from <code>feasibility-app/data/checks.ts</code> (the source behind checks‑catalog.vercel.app).</p>
     <div class="refs">
       <div class="ref"><a href="https://wp-umbrella.com/" target="_blank" rel="noopener">WP Umbrella — home</a><p>Positioning: WordPress maintenance/monitoring/management; backups, visual regression, GDPR-compliant.</p></div>
       <div class="ref"><a href="https://wp-umbrella.com/features/" target="_blank" rel="noopener">Features</a><p>Uptime/SSL/domain monitoring, performance (response time), PHP errors, updates, backups, broken links, reports.</p></div>
       <div class="ref"><a href="https://wp-umbrella.com/features/integrations/" target="_blank" rel="noopener">Integrations</a><p>Public API purpose, webhooks, Slack, Google Analytics, Patchstack; developer.wp-umbrella.com reference.</p></div>
-      <div class="ref"><a href="https://support.wp-umbrella.com/en/articles/3-how-to-use-the-wp-umbrella-public-api" target="_blank" rel="noopener">Public API (support)</a><p>Base public-api.wp-umbrella.com, Bearer accessToken from Profile, Postman resources Me / Projects / Vulnerabilities.</p></div>
+      <div class="ref"><a href="https://support.wp-umbrella.com/en/articles/3-how-to-use-the-wp-umbrella-public-api" target="_blank" rel="noopener">Public API (support)</a><p>Base public-api.wp-umbrella.com, Bearer token from Profile, Postman collection organised as Me / Projects / Vulnerabilities. Superseded for endpoint detail by the OpenAPI spec below, which documents all 18 operations.</p></div>
       <div class="ref"><a href="https://support.wp-umbrella.com/en/articles/1-how-to-add-a-website-to-wp-umbrella" target="_blank" rel="noopener">Add a website (support)</a><p>Plugin + API-key onboarding via the site’s WordPress REST API; the owned-site model.</p></div>
       <div class="ref"><a href="https://wp-umbrella.com/pricing/" target="_blank" rel="noopener">Pricing</a><p>€1.99/site/mo base; Site Protect €2; hourly backups €2.49; 14-day trial, no card; unlimited sites.</p></div>
       <div class="ref"><a href="https://wp-umbrella.com/blog/site-protect-pricing/" target="_blank" rel="noopener">Site Protect pricing (blog)</a><p>Security add-on — firewall + virtual patching (Patchstack), daily malware scan, IP blocklist.</p></div>
       <div class="ref"><a href="https://wpmarmite.com/en/wp-umbrella/" target="_blank" rel="noopener">WPMarmite review (independent)</a><p>Confirms 2–30 min monitoring interval, plugin model, PHP-error grouping. Third-party.</p></div>
-      <div class="ref"><a href="https://developer.wp-umbrella.com/" target="_blank" rel="noopener">Developer docs (unreachable)</a><p>Vendor’s full API reference — <b>could not be fetched (expired TLS cert, 29 Jul 2026)</b>; exact JSON shapes UNVERIFIED.</p></div>
+      <div class="ref"><a href="https://github.com/WP-Umbrella/umbrella-skill/blob/HEAD/skills/umbrella/openapi-public.json" target="_blank" rel="noopener">Official OpenAPI 3.0 spec (vendor, GitHub)</a><p><b>Primary API source.</b> "WP Umbrella Public API" v1.0.0 — server <code>public-api.wp-umbrella.com</code>, <code>bearerAuth</code> with the <code>public_api</code> scope, all 18 operations with request params and example responses (projects, broken-links, plugins, themes, vulnerabilities, processes, customers, labels).</p></div>
+      <div class="ref"><a href="https://github.com/WP-Umbrella/umbrella-skill/blob/HEAD/skills/umbrella/references/auth.md" target="_blank" rel="noopener">Auth reference (vendor, GitHub)</a><p>Bearer token from Profile → Public API (for developers) with the <code>public_api</code> scope; explicitly distinct from the site connection key. Documents the 401/403 failure modes and <code>WP_UMBRELLA_TOKEN</code>.</p></div>
+      <div class="ref"><a href="https://public-api.wp-umbrella.com/" target="_blank" rel="noopener">Live API root (probed 18 Aug 2026)</a><p>Rate limit verified from the wire: <code>RateLimit-Policy: 500;w=60</code>; the unauthenticated root returns <code>{"status":"up","rate_limit":{hit,remaining,reset_time}}</code>. <code>GET /me</code> returns 401 without a token.</p></div>
+      <div class="ref"><a href="https://wp-umbrella.readme.io/" target="_blank" rel="noopener">Hosted API reference (live)</a><p>The vendor’s working API reference, on readme.io — <b>verified reachable 18 Aug 2026</b> (HTTP 200). This is the current home of the docs; the old <code>developer.wp-umbrella.com</code> host is dead.</p></div>
+      <div class="ref"><a href="https://developer.wp-umbrella.com/" target="_blank" rel="noopener">Developer docs (dead host)</a><p>Former API reference — <b>could not be fetched: expired TLS certificate, re-checked 18 Aug 2026</b> (returns 404 even when the cert check is bypassed). Superseded by the readme.io reference and the GitHub OpenAPI spec above.</p></div>
+      <div class="ref"><a href="https://app.wp-umbrella.com/register" target="_blank" rel="noopener">Trial signup</a><p>14-day free trial, <b>no credit card</b>, full feature access; no permanent free tier. The vendor’s own API plugin README points non-customers here to evaluate the API.</p></div>
       <div class="ref"><a href="https://checks-catalog.vercel.app/" target="_blank" rel="noopener">Feasibility checks catalog</a><p>The 217‑check catalog this coverage maps against (source: feasibility‑app).</p></div>
     </div>
   </section>
 
   <footer>
     <div class="disc">
-      <strong>How to read this.</strong> This is an independent capability/integration assessment compiled from public sources for planning purposes — it is not from or endorsed by WP&nbsp;Umbrella, and it is not legal advice. Pricing and features change; API details flagged UNVERIFIED could not be confirmed because the vendor’s developer docs site was unreachable at time of writing — confirm against the live Postman collection before building. The coverage list is deliberately conservative: checks are included only where a deterministic maintenance signal on an onboarded WordPress site makes the verdict 100% certain.
+      <strong>How to read this.</strong> This is an independent capability/integration assessment compiled from public sources for planning purposes — it is not from or endorsed by WP&nbsp;Umbrella, and it is not legal advice. Pricing and features change. API details were re-verified on 18 Aug 2026 against the vendor’s official OpenAPI 3.0 spec on GitHub and live probes of the API; webhook payloads remain unverified because they are not covered by that spec. The coverage list is deliberately conservative: checks are included only where a deterministic maintenance signal on an onboarded WordPress site makes the verdict 100% certain.
     </div>
-    WP Umbrella™ is a trademark of its respective owner. Prepared 29 Jul 2026 · for internal planning.
+    WP Umbrella™ is a trademark of its respective owner. Prepared 29 Jul 2026 · revised 18 Aug 2026 · for internal planning.
   </footer>
 </div>
 
@@ -608,12 +629,12 @@ renderInts();
 // ---- Coverage data + filter ----
 // check names are verbatim from feasibility-app/data/checks.ts
 var COV=[
-  {ch:'Uptime history tracked — 7 and 30 day percentage', p:'SSL & Domain Health', cap:'Uptime monitoring', gate:['onboarded'], note:'WP Umbrella monitors each onboarded site’s uptime continuously (2–30 min interval) and tracks the uptime history over time — the exact signal this check asks for.'},
-  {ch:'Domain not expiring within 60 days', p:'SSL & Domain Health', cap:'Domain monitoring', gate:['onboarded'], note:'Domain status/expiry is one of the things WP Umbrella monitors per site and alerts on before it lapses.'},
-  {ch:'SSL certificate not expiring within 30 days', p:'SSL & Domain Health', cap:'SSL monitoring', gate:['onboarded'], note:'WP Umbrella monitors each site’s SSL certificate and alerts ahead of expiry — a deterministic expiry-date verdict.'},
-  {ch:'SSL certificate not expiring within 30 days', p:'Security', cap:'SSL monitoring', gate:['onboarded'], note:'Same SSL-expiry monitoring, mapped to the Security pillar’s duplicate of this check.'},
-  {ch:'Broken links & 404 scan', p:'Technical SEO & Redirects', cap:'Broken-link checks', gate:['onboarded'], note:'Scheduled broken-link scans surface links returning 404 across the site, in a centralized issue list.'},
-  {ch:'No broken internal links (404 errors)', p:'Navigation', cap:'Broken-link checks', gate:['onboarded'], note:'The same broken-link scan flags internal links that 404.'}
+  {ch:'Broken links & 404 scan', p:'Technical SEO & Redirects', cap:'Broken-link checks', gate:['onboarded','API-reachable'], note:'API-REACHABLE. Scheduled broken-link scans surface links returning 404 across the site. GET /projects/{id}/broken-links returns href, httpStatus, pageUrl, anchorText, resourceType and lastCheckedAt per finding, paginated.'},
+  {ch:'No broken internal links (404 errors)', p:'Navigation', cap:'Broken-link checks', gate:['onboarded','API-reachable'], note:'API-REACHABLE. The same endpoint carries an isInternal boolean alongside httpStatus, so internal 404s are a direct filter on the response.'},
+  {ch:'Uptime history tracked — 7 and 30 day percentage', p:'SSL & Domain Health', cap:'Uptime monitoring', gate:['onboarded','dashboard-only'], note:'DASHBOARD ONLY — not in the API. WP Umbrella monitors each onboarded site’s uptime continuously (2–30 min interval) and reports history in the dashboard, but the public API exposes only is_currently_down, latest_downtime and latest_ping — no 7/30-day percentage.'},
+  {ch:'Domain not expiring within 60 days', p:'SSL & Domain Health', cap:'Domain monitoring', gate:['onboarded','dashboard-only'], note:'DASHBOARD ONLY — not in the API. The features page advertises “Domain expiration tracking” and alerts before a domain lapses, but no domain-expiry field appears anywhere in the official OpenAPI spec.'},
+  {ch:'SSL certificate not expiring within 30 days', p:'SSL & Domain Health', cap:'SSL monitoring', gate:['onboarded','dashboard-only'], note:'DASHBOARD ONLY — not in the API. The product performs “SSL certificate checks” and alerts ahead of expiry, but the spec exposes only warnings.is_ssl — a boolean for whether SSL is on, not an expiry date.'},
+  {ch:'SSL certificate not expiring within 30 days', p:'Security', cap:'SSL monitoring', gate:['onboarded','dashboard-only'], note:'DASHBOARD ONLY — not in the API. Same SSL-expiry monitoring, mapped to the Security pillar’s duplicate of this check; same warnings.is_ssl boolean limitation.'}
 ];
 var covGrid=document.getElementById('covGrid'), covSearch=document.getElementById('covSearch'),
     covCount=document.getElementById('covCount'), curCov='all';
@@ -637,14 +658,14 @@ renderCov();
 
 // ---- Additional checks NOT in the catalog (candidate new checks) ----
 var NEWCOV=[
-  {name:'PHP error monitoring (grouped, with stack traces)', cap:'PHP error monitoring', note:'Captures live PHP errors across the fleet — type, file, line, message — grouped by frequency. The catalog has a JavaScript console-error check but no server-side PHP-error equivalent.', ref:'wp-umbrella.com/features — PHP error monitoring'},
-  {name:'Outdated WordPress core / plugin / theme detection', cap:'Update tracking', note:'Tracks available core/plugin/theme updates per site across the fleet. No catalog check covers software-version currency.', ref:'wp-umbrella.com/features — Updates'},
-  {name:'Known-vulnerability (CVE) detection in installed WordPress components', cap:'Vulnerability monitoring (Patchstack)', note:'Flags plugins/themes with published vulnerabilities via Patchstack data. The catalog’s malicious-script check is client-side Safe-Browsing; this is WordPress-component CVEs.', ref:'wp-umbrella.com/features/integrations — Patchstack'},
-  {name:'Server response-time trend monitoring (desktop & mobile)', cap:'Performance monitoring', note:'Tracks server response time and HTTP errors over time. The catalog’s performance checks are Core Web Vitals (Lighthouse/PSI), not server response-time trends.', ref:'wp-umbrella.com/features — Performance'},
-  {name:'Backup completion & restorability verification', cap:'Backups', note:'Confirms scheduled encrypted backups completed and are restorable (file + DB). No catalog check covers backup status.', ref:'wp-umbrella.com/features — Backups'},
-  {name:'Server-side malware scan (site file scanning)', cap:'Site Protect malware scan (add-on)', note:'Daily malware scanning of site files plus firewall/virtual patching. Distinct from the catalog’s client-side malicious-script check.', ref:'wp-umbrella.com/pricing — Site Protect'},
-  {name:'Broken image detection', cap:'Broken-image checks', note:'Scheduled scans flag broken images per site. The catalog covers broken links but has no broken-image check.', ref:'wp-umbrella.com/features — Broken links & images'},
-  {name:'Pre/post-update visual regression diff', cap:'Visual regression on updates', note:'Takes before/after visual snapshots around plugin/theme/core updates to catch rendering breakage. Update-scoped; no catalog equivalent tied to updates.', ref:'wp-umbrella.com — Visual regression testing'}
+  {name:'Outdated WordPress core / plugin / theme detection', cap:'Update tracking', note:'API-REACHABLE. Tracks available core/plugin/theme updates per site. GET /projects/{id}/plugins returns need_update with new_version/package; themes carry version vs latest_version; warnings gives wordpress_version and is_up_to_date. No catalog check covers software-version currency.', ref:'OpenAPI spec — /projects/{id}/plugins, /themes'},
+  {name:'Known-vulnerability (CVE) detection in installed WordPress components', cap:'Vulnerability monitoring (Patchstack)', note:'API-REACHABLE. GET /projects/{id}/vulnerabilities returns plugin_/theme_/wordpress_vulnerabilities, each with title, cvss_score, disclosure_date, version_affected_in, version_fixed_in and a patchstack_url, plus last_scan_date and scan_in_progress. The catalog’s malicious-script check is client-side Safe-Browsing; this is WordPress-component CVEs.', ref:'OpenAPI spec — /projects/{id}/vulnerabilities'},
+  {name:'Pre/post-update visual regression diff', cap:'Visual regression on updates', note:'API-REACHABLE. GET /processes returns entities_result.visual_regression with diff_percent and the before/after screenshot IDs for each update task. Update-scoped; no catalog equivalent tied to updates.', ref:'OpenAPI spec — /processes'},
+  {name:'Broken image detection', cap:'Broken-image checks', note:'API-REACHABLE. The broken-links endpoint carries a resourceType discriminator and a resource_type query filter, so image resources are separable from links. The catalog covers broken links but has no broken-image check.', ref:'OpenAPI spec — /projects/{id}/broken-links (resource_type)'},
+  {name:'PHP error monitoring (grouped, with stack traces)', cap:'PHP error monitoring', note:'PARTIAL over the API — the project payload exposes only count_php_issues (a count) and warnings.defined_wp_debug; there is no PHP-errors endpoint, so the grouped errors and stack traces are dashboard-only. The catalog has a JavaScript console-error check but no server-side PHP-error equivalent.', ref:'wp-umbrella.com/features — PHP error monitoring; OpenAPI spec — /projects'},
+  {name:'Server response-time trend monitoring (desktop & mobile)', cap:'Performance monitoring', note:'PARTIAL over the API — the project payload gives latest_ping, latest_performance_score and latest_performance_score_mobile, i.e. the latest values only; the trend series itself is dashboard-only. The catalog’s performance checks are Core Web Vitals (Lighthouse/PSI), not server response-time trends.', ref:'wp-umbrella.com/features — Performance; OpenAPI spec — /projects'},
+  {name:'Backup completion & restorability verification', cap:'Backups', note:'DASHBOARD ONLY — no backup endpoint exists in the official OpenAPI spec. Confirms scheduled encrypted backups completed and are restorable (file + DB), but only in the UI/reports. No catalog check covers backup status.', ref:'wp-umbrella.com/features — Backups'},
+  {name:'Server-side malware scan (site file scanning)', cap:'Site Protect malware scan (add-on)', note:'DASHBOARD ONLY — no malware-scan endpoint exists in the official OpenAPI spec. Daily malware scanning of site files plus firewall/virtual patching, surfaced in the UI. Distinct from the catalog’s client-side malicious-script check.', ref:'wp-umbrella.com/pricing — Site Protect'}
 ];
 (function(){
   var g=document.getElementById('newCovGrid'); if(!g) return;
@@ -659,10 +680,10 @@ var NEWCOV=[
 var RECS={
   a:{label:'Recommended path',h:'Owned-fleet maintenance adapter',
      p:'The one strong path: for a WordPress fleet Snurra or its client already manages in WP Umbrella, read back the maintenance data via the Bearer-token public API and map it into check inputs.',
-     s:['Onboard the sites in WP Umbrella (plugin installed + API key) and generate an accessToken on the Profile page.','Build a sync Bearer adapter: read Projects and per-project Vulnerabilities; gate isConfigured() on the token.','Map uptime, SSL/domain expiry, PHP errors, outdated components, CVEs and broken links into neutral inputs; degrade to not-applicable for any site not in the account. Confirm JSON shapes against the live Postman collection first.']},
+     s:['Onboard the sites in WP Umbrella (plugin installed + connection key), then generate a Public API token at Profile → Public API (for developers) — not the connection key.','Build a sync Bearer adapter: GET /projects to resolve the projectId by source_domain, then fan out to /broken-links, /plugins, /themes, /vulnerabilities and /processes. Gate isConfigured() on the token; budget within 500 requests / 60 s.','Map broken links, outdated components, CVEs and update visual-regression diffs into neutral inputs; degrade to not-applicable for any site not in the account. Do NOT plan on SSL expiry, domain expiry or uptime percentage — those have no API field.']},
   b:{label:'Consider',h:'Uptime / SSL-expiry / domain-expiry feed',
      p:'Surface the continuous uptime history + SSL/domain expiry into the catalog’s SSL & Domain-Health checks — but only for onboarded sites, and remember the uptime interval floor is 2 min, not 1.',
-     s:['Read the monitoring state per project from the API (it returns the last stored check, not a fresh probe).','Map uptime-percentage, SSL-not-expiring-30d and domain-not-expiring-60d to the matching catalog checks.','For a strict 1-minute uptime SLA, use a dedicated monitor instead — WP Umbrella can’t go below 2 min.']},
+     s:['Read the monitoring state per project from the API (it returns the last stored check, not a fresh probe).','Expect only a coarse signal: GET /projects gives is_currently_down, latest_downtime and latest_ping. The 7/30-day uptime percentage, SSL expiry and domain expiry are dashboard/report-only — no API field — so they cannot feed those catalog checks programmatically.','For a strict 1-minute uptime SLA, or if you need SSL/domain expiry dates over an API, use a dedicated monitor instead — WP Umbrella can’t go below 2 min and won’t return the expiry dates.']},
   c:{label:'Where the real value is',h:'Net-new WordPress-maintenance signal',
      p:'Most of WP Umbrella’s value is checks the catalog doesn’t have yet — PHP errors, outdated/vulnerable components, backup status, response-time trends, malware and update visual regression.',
      s:['Treat these as candidate new catalog checks scoped to WordPress sites.','Pull grouped PHP errors and Patchstack vulnerabilities per project.','Only meaningful for owned WordPress sites — do not offer these for arbitrary client URLs.']},
