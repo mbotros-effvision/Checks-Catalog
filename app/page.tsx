@@ -64,6 +64,7 @@ export default function Page() {
           checkId: c.id,
           custom: c.custom,
           active: c.active,
+          done: c.done,
           justification: c.justification,
           versionLabel: sel ? `v${sel.version}` : 'Base',
           selectedIterationId: sel ? sel.id : 0,
@@ -85,6 +86,7 @@ export default function Page() {
   }, []);
 
   const onSetActive = useCallback((checkId: number, active: boolean) => state.setCheckMeta(checkId, { active }), [state]);
+  const onSetDone = useCallback((checkId: number, done: boolean) => state.setCheckMeta(checkId, { done }), [state]);
   const onSaveJustification = useCallback(
     (checkId: number, justification: string) => state.setCheckMeta(checkId, { justification }),
     [state],
@@ -173,6 +175,7 @@ export default function Page() {
         onDeleteVersion={onDeleteVersion}
         onDeleteCheck={onDeleteCheck}
         onSetActive={onSetActive}
+        onSetDone={onSetDone}
         onSaveJustification={onSaveJustification}
       />
 

@@ -51,6 +51,7 @@ export interface CheckRow {
   custom: boolean; // false for seeded reference rows, true for user-added
   active: boolean; // review-workflow: false = deactivated by the team
   justification: string; // reason for deactivation / review notes
+  done: boolean; // review-workflow: the check is implemented (ticked in the catalog)
 }
 
 /** Payload for creating/updating a check. The pillar is addressed by name; the
@@ -105,6 +106,7 @@ export interface DisplayRow {
   checkId: number;
   custom: boolean;
   active: boolean;
+  done: boolean;
   justification: string;
   versionLabel: string; // 'Base' | 'v1' | 'v2' …
   selectedIterationId: number; // 0 = base
@@ -143,6 +145,7 @@ export interface Filters {
   mvp: string;
   effort: string;
   prio: string; // '' | 'high' | 'med' | 'low' | '__none'
+  done: string; // '' | 'done' | 'not-done'
   sort: string; // '' | 'prio' | 'eff'
 }
 
@@ -277,87 +280,4 @@ export interface ComparisonResult {
    *  than silently bucketed. Empty once the map is complete. */
   unmapped: MamtaRow[];
   counts: ComparisonCounts;
-}
-
-// ---------------------------------------------------------------------------
-// Progress — the catalog against what is actually implemented in Snurra.
-// ---------------------------------------------------------------------------
-
-/** Binary by design: a check is either delivered or it is not. "Partly covered"
- *  is expressed in the note, not as a third state.
- *
- *  The runtime source of truth is the `progress_entries` table, NOT the mapping
- *  file: `data/snurra-map.ts` seeds it once on a fresh database, exactly the way
- *  `data/checks.ts` seeds `checks`. After that the DB is authoritative and the
- *  status is toggled in the app. */
-export type ProgressStatus = 'done' | 'not-done';
-
-/** One check as authored in snurra/worker's catalog — the snapshot in
- *  `data/snurra-checks.ts`. `id` is the slug ("seo.title"), which is the engine
- *  id, the DB key, and the stable key the progress map references. */
-export interface SnurraCheck {
-  id: string;
-  pillarId: string; // 'accessibility' | 'seo' | … — Snurra's 6, not the catalog's 29
-  categoryId: string; // dotted, e.g. 'seo.metadata'
-  title: string;
-  shortDesc: string;
-  scope: 'page' | 'site';
-  severity: string;
-  weight: number;
-  /** Snurra's single lifecycle flag: an inactive check does not run and is not
-   *  scored, so it does not count as delivered here. */
-  active: boolean;
-}
-
-/** SEED shape (the 217 curated rows in `data/snurra-map.ts`), keyed by catalog
- *  check NAME because the seed runs before ids exist — the same relationship
- *  `Check` has to `CheckRow`. `snurra: []` means not implemented; the note then
- *  says why. Read only by the seeder; never at request time. */
-export interface ProgressMapping {
-  catalog: CatalogRef;
-  snurra: string[]; // SnurraCheck ids
-  note?: string;
-}
-
-/** A row of `progress_entries` — the runtime source of truth for one catalog
- *  check. `status` is what the team has ruled, seeded from the mapping file and
- *  toggled in the app thereafter. A catalog check with no row (one added after
- *  the seed ran) reads as not done with nothing linked. */
-export interface ProgressEntry {
-  checkId: number;
-  status: ProgressStatus;
-  snurra: string[]; // SnurraCheck ids
-  note: string;
-}
-
-/** One displayed row: a catalog check with the Snurra checks that implement it.
- *  Exactly one row per catalog check — Snurra checks that no catalog check
- *  claims are not shown. */
-export interface ProgressRow {
-  key: string;
-  catalog: CheckRow;
-  snurra: SnurraCheck[];
-  /** The stored verdict. Toggled in the app; never recomputed from the map. */
-  status: ProgressStatus;
-  /** Linked Snurra checks exist but none is active: built, not running. Shown as
-   *  a flag so the distinction from "nothing is linked" stays visible — it no
-   *  longer forces the status, since a human owns that now. */
-  inactiveOnly: boolean;
-  /** Linked ids that match no check in the current snapshot — a renamed or
-   *  removed Snurra check, surfaced rather than silently dropped. */
-  unresolved: string[];
-  note: string;
-}
-
-/** `done + notDone === total === the catalog row count`. */
-export interface ProgressCounts {
-  total: number;
-  done: number;
-  notDone: number;
-  inactiveOnly: number;
-}
-
-export interface ProgressResult {
-  rows: ProgressRow[];
-  counts: ProgressCounts;
 }

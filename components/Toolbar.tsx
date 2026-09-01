@@ -94,6 +94,15 @@ export function Toolbar({
       </div>
 
       <div className="fgroup">
+        <label>Done</label>
+        <select value={filters.done} onChange={(e) => onFilterChange({ done: e.target.value })}>
+          <option value="">All</option>
+          <option value="done">Done</option>
+          <option value="not-done">Not done</option>
+        </select>
+      </div>
+
+      <div className="fgroup">
         <label>Sort</label>
         <select value={filters.sort} onChange={(e) => onFilterChange({ sort: e.target.value })}>
           <option value="">Default</option>

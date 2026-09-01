@@ -21,7 +21,7 @@ export interface ReportState {
   iterationsByCheck: Map<number, IterationRow[]>;
 
   addCheck: (input: CheckInput) => Promise<CheckRow | null>;
-  setCheckMeta: (id: number, patch: { active?: boolean; justification?: string }) => void;
+  setCheckMeta: (id: number, patch: { active?: boolean; justification?: string; done?: boolean }) => void;
   deleteCheck: (id: number) => Promise<void>;
   addIteration: (checkId: number, input: IterationInput) => Promise<IterationRow | null>;
   updateIteration: (id: number, input: IterationInput) => Promise<IterationRow | null>;
@@ -66,7 +66,7 @@ export function useReportState(): ReportState {
 
   // Review-workflow metadata: optimistic local update + fire-and-forget PATCH
   // (no refetch — nothing else depends on it, keeps the toggle snappy).
-  const setCheckMeta = useCallback((id: number, patch: { active?: boolean; justification?: string }) => {
+  const setCheckMeta = useCallback((id: number, patch: { active?: boolean; justification?: string; done?: boolean }) => {
     setSnap((prev) => ({ ...prev, checks: prev.checks.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
     fetch(`/api/checks/${id}`, {
       method: 'PATCH',

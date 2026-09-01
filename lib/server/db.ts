@@ -13,14 +13,9 @@ import type {
   IterationRow,
   MamtaRow,
   PillarRow,
-  ProgressEntry,
-  ProgressStatus,
 } from '@/types';
 import { CHECKS } from '@/data/checks';
 import { MAMTA_CHECKS } from '@/data/mamta-checks';
-import { PROGRESS_MAP } from '@/data/snurra-map';
-import { SNURRA_CHECKS } from '@/data/snurra-checks';
-import { REF_QUALIFIER } from '@/lib/comparison';
 
 // Reuse a single pool across dev hot-reloads to avoid exhausting connections.
 const g = globalThis as unknown as { _pgPool?: Pool };
@@ -55,7 +50,8 @@ const SCHEMA_DDL = `
     roadmap       TEXT NOT NULL DEFAULT '',
     custom        BOOLEAN NOT NULL DEFAULT false,
     active        BOOLEAN NOT NULL DEFAULT true,
-    justification TEXT NOT NULL DEFAULT ''
+    justification TEXT NOT NULL DEFAULT '',
+    done          BOOLEAN NOT NULL DEFAULT false
   );
   CREATE INDEX IF NOT EXISTS idx_checks_pillar ON checks(pillar_id);
   CREATE TABLE IF NOT EXISTS check_iterations (
@@ -97,24 +93,27 @@ const SCHEMA_DDL = `
     sort_order INTEGER NOT NULL DEFAULT 0
   );
   CREATE INDEX IF NOT EXISTS idx_mamta_sort ON mamta_checks(sort_order);
-  -- Snurra progress: THE source of truth for whether a catalog check is
-  -- implemented in Snurra. data/snurra-map.ts seeds this once on a fresh
-  -- database (the way data/checks.ts seeds the checks table) and is never read —
-  -- the status is toggled in the app from then on. snurra_ids keeps the linked
-  -- Snurra check slugs so the table can still show what delivers each check.
-  CREATE TABLE IF NOT EXISTS progress_entries (
-    check_id   INTEGER PRIMARY KEY REFERENCES checks(id) ON DELETE CASCADE,
-    status     TEXT NOT NULL,
-    snurra_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
-    note       TEXT NOT NULL DEFAULT '',
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-  );
   -- migration: drop the retired "layer" column from any pre-existing DB
   ALTER TABLE pillars DROP COLUMN IF EXISTS layer;
   ALTER TABLE check_iterations DROP COLUMN IF EXISTS layer;
   -- migration: add the "roadmap" text field to any pre-existing DB
   ALTER TABLE checks ADD COLUMN IF NOT EXISTS roadmap TEXT NOT NULL DEFAULT '';
   ALTER TABLE check_iterations ADD COLUMN IF NOT EXISTS roadmap TEXT NOT NULL DEFAULT '';
+  -- migration: the "done" flag the retired Snurra Progress tab kept in its own
+  -- table now lives on the check itself, beside "active".
+  ALTER TABLE checks ADD COLUMN IF NOT EXISTS done BOOLEAN NOT NULL DEFAULT false;
+  -- One-time carry-over of those verdicts, then the table goes. Self-limiting:
+  -- once dropped, to_regclass is null forever, so re-running this DDL can never
+  -- resurrect a verdict the team has since cleared in the app.
+  DO $$
+  BEGIN
+    IF to_regclass('public.progress_entries') IS NOT NULL THEN
+      UPDATE checks c SET done = true
+        FROM progress_entries p
+       WHERE p.check_id = c.id AND p.status = 'done';
+      DROP TABLE progress_entries;
+    END IF;
+  END $$;
 `;
 
 let schemaReady: Promise<void> | null = null;
@@ -277,7 +276,7 @@ interface DbCheckRow {
   id: number; pillarId: number; pillar: string; checkName: string;
   plainEnglish: string; bucket: string; effort: string; how: string; source: string;
   hero: boolean; phase: string; dupOf: string; mvp: string; priority: string; roadmap: string;
-  custom: boolean; active: boolean; justification: string;
+  custom: boolean; active: boolean; justification: string; done: boolean;
 }
 interface DbIterRow {
   id: number; checkId: number; version: number; comment: string; pillar: string;
@@ -306,6 +305,7 @@ function toRow(r: DbCheckRow): CheckRow {
     custom: !!r.custom,
     active: !!r.active,
     justification: r.justification,
+    done: !!r.done,
   };
 }
 
@@ -357,7 +357,7 @@ const SELECT_CHECK = `
   SELECT c.id, c.pillar_id AS "pillarId", p.name AS pillar,
          c.name AS "checkName", c.plain_english AS "plainEnglish", c.feasibility AS bucket,
          c.effort, c.how, c.source, c.hero, c.phase, c.dup_of AS "dupOf", c.mvp, c.priority,
-         c.roadmap, c.custom, c.active, c.justification
+         c.roadmap, c.custom, c.active, c.justification, c.done
   FROM checks c JOIN pillars p ON p.id = c.pillar_id
 `;
 const SELECT_ITER = `
@@ -384,114 +384,6 @@ export async function getCheck(id: number): Promise<CheckRow | null> {
   await ensureSchema();
   const { rows } = await pool.query(`${SELECT_CHECK} WHERE c.id = $1`, [id]);
   return rows[0] ? toRow(rows[0]) : null;
-}
-
-// ---- Snurra progress -------------------------------------------------------
-
-/** Seed `progress_entries` from the curated mapping file — ONCE, on an empty
- *  table. After this the database is the source of truth and `data/snurra-map.ts`
- *  is never read again, exactly as `data/checks.ts` relates to `checks`.
- *
- *  Every catalog check gets a row, including ones the mapping file never covered
- *  (checks added in the app), so the table is complete and self-contained. */
-export async function ensureProgressSeeded(): Promise<void> {
-  await ensureSchema();
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    await client.query('SELECT pg_advisory_xact_lock($1)', [727101]); // serialize seeding
-    const { rows: countRows } = await client.query('SELECT COUNT(*)::int AS c FROM progress_entries');
-    if (countRows[0].c > 0) {
-      await client.query('COMMIT');
-      return;
-    }
-
-    const { rows: checkRows } = await client.query(
-      'SELECT c.id, c.name, p.name AS pillar FROM checks c JOIN pillars p ON p.id = c.pillar_id',
-    );
-    if (checkRows.length === 0) {
-      // Nothing to attach entries to yet; ensureSeeded() runs first in practice.
-      await client.query('COMMIT');
-      return;
-    }
-
-    // Refs resolve by pillar-qualified name always, and by bare name only where
-    // it is unique — the same rule the mapping file documents.
-    const nameCount = new Map<string, number>();
-    for (const r of checkRows) nameCount.set(r.name, (nameCount.get(r.name) ?? 0) + 1);
-    const byRef = new Map<string, number>();
-    for (const r of checkRows) {
-      byRef.set(r.pillar + REF_QUALIFIER + r.name, Number(r.id));
-      if (nameCount.get(r.name) === 1) byRef.set(r.name, Number(r.id));
-    }
-
-    const activeSnurra = new Set(SNURRA_CHECKS.filter((s) => s.active).map((s) => s.id));
-    // Start every check at not-done with nothing linked, then let the mapping
-    // file fill in what it covers.
-    const entries = new Map<number, { status: ProgressStatus; snurra: string[]; note: string }>();
-    for (const r of checkRows) entries.set(Number(r.id), { status: 'not-done', snurra: [], note: '' });
-    for (const m of PROGRESS_MAP) {
-      const id = byRef.get(m.catalog);
-      if (id === undefined) continue; // a renamed/deleted check — nothing to attach to
-      entries.set(id, {
-        // Seeded verdict: delivered means a linked check that actually runs.
-        status: m.snurra.some((s) => activeSnurra.has(s)) ? 'done' : 'not-done',
-        snurra: m.snurra,
-        note: m.note ?? '',
-      });
-    }
-
-    const values: unknown[] = [];
-    const tuples: string[] = [];
-    let i = 1;
-    for (const [checkId, e] of entries) {
-      tuples.push(`($${i++}, $${i++}, $${i++}::jsonb, $${i++})`);
-      values.push(checkId, e.status, JSON.stringify(e.snurra), e.note);
-    }
-    await client.query(
-      `INSERT INTO progress_entries (check_id, status, snurra_ids, note) VALUES ${tuples.join(',')}`,
-      values,
-    );
-    await client.query('COMMIT');
-  } catch (e) {
-    await client.query('ROLLBACK');
-    throw e;
-  } finally {
-    client.release();
-  }
-}
-
-export async function listProgressEntries(): Promise<ProgressEntry[]> {
-  await ensureSchema();
-  const { rows } = await pool.query('SELECT check_id, status, snurra_ids, note FROM progress_entries');
-  return rows.map((r) => ({
-    checkId: Number(r.check_id),
-    status: r.status === 'done' ? 'done' : 'not-done',
-    snurra: Array.isArray(r.snurra_ids) ? (r.snurra_ids as string[]) : [],
-    note: r.note ?? '',
-  }));
-}
-
-/** Update the verdict and/or the linked Snurra checks for one catalog check.
- *  Upserts, so a check added after the seed ran gets its row the first time
- *  somebody rules on it. Each field is left alone when the patch omits it. */
-export async function updateProgressEntry(
-  checkId: number,
-  patch: { status?: ProgressStatus; snurra?: string[] },
-): Promise<boolean> {
-  await ensureSchema();
-  // A fresh row needs concrete values, so the insert falls back to not-done /
-  // nothing linked for whichever half the patch does not carry.
-  const { rowCount } = await pool.query(
-    `INSERT INTO progress_entries (check_id, status, snurra_ids)
-     VALUES ($1, COALESCE($2, 'not-done'), COALESCE($3::jsonb, '[]'::jsonb))
-     ON CONFLICT (check_id) DO UPDATE SET
-       status     = COALESCE($2, progress_entries.status),
-       snurra_ids = COALESCE($3::jsonb, progress_entries.snurra_ids),
-       updated_at = now()`,
-    [checkId, patch.status ?? null, patch.snurra ? JSON.stringify(patch.snurra) : null],
-  );
-  return (rowCount ?? 0) > 0;
 }
 
 export async function listIterations(): Promise<IterationRow[]> {
@@ -558,10 +450,10 @@ export async function createCheck(input: CheckInput, custom = true): Promise<Che
   return (await getCheck(id))!;
 }
 
-/** Update review-workflow metadata (active / justification) on any check. */
+/** Update review-workflow metadata (active / justification / done) on any check. */
 export async function updateCheckMeta(
   id: number,
-  patch: { active?: boolean; justification?: string },
+  patch: { active?: boolean; justification?: string; done?: boolean },
 ): Promise<CheckRow | null> {
   await ensureSchema();
   const sets: string[] = [];
@@ -569,6 +461,10 @@ export async function updateCheckMeta(
   if (patch.active !== undefined) {
     vals.push(patch.active);
     sets.push(`active = $${vals.length}`);
+  }
+  if (patch.done !== undefined) {
+    vals.push(patch.done);
+    sets.push(`done = $${vals.length}`);
   }
   if (patch.justification !== undefined) {
     vals.push(patch.justification);

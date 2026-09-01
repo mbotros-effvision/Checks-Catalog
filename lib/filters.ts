@@ -4,7 +4,7 @@ import { BUCKETS, EFFORT_RANK, PRIO_RANK } from './taxonomy';
 
 export const EMPTY_FILTERS: Filters = {
   search: '', pillar: '', source: '', mvp: '',
-  effort: '', prio: '', sort: '',
+  effort: '', prio: '', done: '', sort: '',
 };
 
 /**
@@ -20,6 +20,7 @@ export function filteredRows(rows: CheckRow[], filters: Filters): CheckRow[] {
     if (filters.source && r.source !== filters.source) return false;
     if (filters.effort && r.effort !== filters.effort) return false;
     if (filters.mvp && r.mvp !== filters.mvp) return false;
+    if (filters.done && r.done !== (filters.done === 'done')) return false;
     if (filters.prio) {
       if (filters.prio === '__none') {
         if (r.priority) return false;

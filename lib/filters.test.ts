@@ -23,6 +23,7 @@ function mk(partial: Partial<CheckRow> & Pick<CheckRow, 'pillar' | 'check'>): Ch
     custom: false,
     active: true,
     justification: '',
+    done: false,
     ...partial,
   };
 }
@@ -56,6 +57,13 @@ describe('filteredRows', () => {
 
   it('mvp filter reads the row value', () => {
     expect(filteredRows(rows, f({ mvp: 'MVP' })).map((x) => x.check)).toEqual(['CTA present']);
+  });
+
+  it('done filter splits the rows and is off when unset', () => {
+    const withDone = [mk({ pillar: 'P', check: 'shipped', done: true }), mk({ pillar: 'P', check: 'todo' })];
+    expect(filteredRows(withDone, f({ done: 'done' })).map((x) => x.check)).toEqual(['shipped']);
+    expect(filteredRows(withDone, f({ done: 'not-done' })).map((x) => x.check)).toEqual(['todo']);
+    expect(filteredRows(withDone, f({ done: '' }))).toHaveLength(2);
   });
 
   it('sorts by effort ascending (Live < Low < High)', () => {

@@ -11,6 +11,7 @@
   --ink: #1c1a17; --paper: #fbfaf6; --surface: #ffffff; --surface-2: #f7f5ef;
   --line: #e9e5db; --line-strong: #ddd8cc; --muted: #6f6a61; --muted-2: #9a948a; --text-soft: #544f47;
   --accent: #0f766e; --accent-soft: #cceae6; --track: #eee9df; --thead: #f2efe8; --row-hover: #fbfaf6;
+  --done-tint: #10b981;
   --shadow: 0 1px 2px rgba(28, 26, 23, .04), 0 8px 24px -12px rgba(28, 26, 23, .12);
   --shadow-lg: 0 2px 4px rgba(28, 26, 23, .05), 0 18px 40px -18px rgba(28, 26, 23, .22);
   --radius: 14px; --header-h: 52px;
@@ -19,6 +20,7 @@ html[data-theme="dark"] {
   --ink: #eceae4; --paper: #131316; --surface: #1b1b1f; --surface-2: #232328;
   --line: #2c2c31; --line-strong: #3a3a41; --muted: #a39d93; --muted-2: #6f6a62; --text-soft: #c4bfb6;
   --accent: #2dd4bf; --accent-soft: rgba(45, 212, 191, .16); --track: #2a2a30; --thead: #202024; --row-hover: #212126;
+  --done-tint: #34d399;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, .4), 0 22px 48px -20px rgba(0, 0, 0, .7);
 }
@@ -163,10 +165,13 @@ html[data-theme="dark"] .src { background: #2f2f35; color: #c4bfb6; }
 .sw-on { background: var(--accent); border-color: var(--accent); }
 .sw-on .sw-knob { transform: translateX(15px); }
 
-/* row status: team-added tint + deactivated dim */
+/* row status: team-added tint + done tint + deactivated dim */
 tr.data.is-added td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 tr.data.is-added:hover td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
-tr.data.is-inactive td:not(.active-cell) { opacity: .5; }
+/* after .is-added, so a done custom check reads green rather than accent */
+tr.data.is-done td { background: color-mix(in srgb, var(--done-tint) 10%, transparent); }
+tr.data.is-done:hover td { background: color-mix(in srgb, var(--done-tint) 16%, transparent); }
+tr.data.is-inactive td:not(.active-cell):not(.done-cell) { opacity: .5; }
 tr.data.is-inactive .cn { text-decoration: line-through; color: var(--muted); }
 .just-snippet { display: block; font-size: 10px; color: var(--muted-2); font-style: italic; margin-top: 3px; padding-left: 21px; }
 
@@ -272,50 +277,6 @@ html[data-theme="dark"] .cmp-note.is-warn { color: #f87171; }
   .cmp-pair { grid-template-columns: 1fr; }
   .cmp-arrow { display: none; }
 }
-
-/* ---------- Snurra progress (Progress tab) ---------- */
-/* Reuses .cmp-tabs / .cmp-table / .fgroup wholesale; only the pillar column and
-   the two row flags are new. */
-.prg-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
-.prg-toolbar .count-chip { margin-left: auto; align-self: center; }
-.prg-pillar-cell { font-size: 11.5px; font-weight: 600; color: var(--text-soft); }
-/* A snurra-only row shows Snurra's pillar, not a catalog one — muted so the
-   column does not read as if the catalog had a pillar by that name. */
-.prg-pillar-cell.is-snurra { color: var(--muted-2); font-weight: 500; font-style: italic; }
-
-/* Snurra's own shape is pillar → category → check, so a cell groups its linked
-   checks under that breadcrumb instead of listing bare slugs. */
-.prg-group { padding: 3px 0; }
-.prg-group + .prg-group { margin-top: 7px; border-top: 1px dashed var(--line); padding-top: 7px; }
-.prg-crumb { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-2); margin-bottom: 3px; }
-.prg-crumb-pillar { color: var(--accent); }
-.prg-crumb-sep { color: var(--line-strong); }
-/* One category can carry several checks; each gets its own line under it. */
-.prg-snurra { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; padding: 1px 0 1px 9px; border-left: 2px solid var(--line); }
-.prg-flag { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #fef3c7; color: #854d0e; white-space: nowrap; }
-.prg-flag.is-moved { background: var(--accent-soft); color: var(--accent); margin-bottom: 4px; }
-
-/* A row changed on the current tab is held in place until the tab or filter
-   changes, dimmed, so it never vanishes under the cursor. */
-.cmp-table tr.is-moved > td { opacity: .55; }
-
-/* Per-row actions: move to the other bucket, and open the mapping editor. */
-.prg-actions { display: flex; flex-direction: column; gap: 5px; align-items: stretch; }
-.prg-act { padding: 5px 9px; font-size: 11px; white-space: nowrap; }
-.prg-act.is-open { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-
-/* Inline pillar → category → check cascade, opened inside the Snurra cell. */
-.prg-editor { margin-top: 8px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); display: flex; flex-direction: column; gap: 7px; }
-.prg-editor-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.prg-editor-row select { font-family: inherit; font-size: 11.5px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); flex: 1; min-width: 130px; max-width: 100%; }
-.prg-editor-row select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.prg-editor-row .btn { padding: 5px 10px; font-size: 11px; }
-.prg-linked { display: flex; flex-wrap: wrap; gap: 5px; }
-.prg-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 99px; padding: 3px 4px 3px 10px; color: var(--text-soft); }
-.prg-chip.is-warn { border-color: #b91c1c; color: #b91c1c; }
-.prg-chip-x { font-family: var(--mono); font-size: 13px; line-height: 1; background: none; border: none; color: var(--muted-2); cursor: pointer; padding: 0 5px; border-radius: 99px; }
-.prg-chip-x:hover { color: #b91c1c; background: var(--track); }
-html[data-theme="dark"] .prg-chip.is-warn { border-color: #f87171; color: #f87171; }
 
 /* ---------- native tools-coverage summary (Tools Analysis tab) ---------- */
 .tsum { margin-top: 2px; }

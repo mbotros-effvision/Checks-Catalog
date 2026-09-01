@@ -17,6 +17,7 @@ export interface ChecksTableProps {
   onDeleteVersion: (iterationId: number) => void;
   onDeleteCheck: (checkId: number) => void;
   onSetActive: (checkId: number, active: boolean) => void;
+  onSetDone: (checkId: number, done: boolean) => void;
   onSaveJustification: (checkId: number, justification: string) => void;
 }
 
@@ -69,6 +70,7 @@ export function ChecksTable({
   onDeleteVersion,
   onDeleteCheck,
   onSetActive,
+  onSetDone,
   onSaveJustification,
 }: ChecksTableProps) {
   const [openId, setOpenId] = useState<number | null>(null);
@@ -107,6 +109,7 @@ export function ChecksTable({
             <th style={{ width: '78px' }}>Source</th>
             <th style={{ width: '46px' }}>MVP</th>
             <th style={{ width: '70px' }}>Priority</th>
+            <th style={{ width: '52px' }}>Done</th>
             <th style={{ width: '52px' }}>Active</th>
             <th style={{ width: '112px' }}>Actions</th>
           </tr>
@@ -121,13 +124,14 @@ export function ChecksTable({
               'data expandable' +
               (open ? ' is-open' : '') +
               (r.custom ? ' is-added' : '') +
+              (r.done ? ' is-done' : '') +
               (!r.active ? ' is-inactive' : '');
 
             return (
               <Fragment key={r.checkId}>
                 {showBand && (
                   <tr className="ph">
-                    <td colSpan={10}>
+                    <td colSpan={11}>
                       <div className="ph-band" style={{ ['--lc' as string]: 'var(--accent)' }}>
                         <span className="pn">{r.pillar}</span>
                       </div>
@@ -178,6 +182,14 @@ export function ChecksTable({
                       {r.priority ? PRIO_LABEL[r.priority] : '—'}
                     </span>
                   </td>
+                  <td className="done-cell" onClick={(e) => e.stopPropagation()}>
+                    <Switch
+                      checked={r.done}
+                      onCheckedChange={(next) => onSetDone(r.checkId, next)}
+                      aria-label={r.done ? 'Mark not done' : 'Mark done'}
+                      title={r.done ? 'Done — click to mark not done' : 'Not done — click to mark done'}
+                    />
+                  </td>
                   <td className="active-cell" onClick={(e) => e.stopPropagation()}>
                     <Switch
                       checked={r.active}
@@ -195,7 +207,7 @@ export function ChecksTable({
 
                 {open && (
                   <tr className="ver-exp">
-                    <td colSpan={10}>
+                    <td colSpan={11}>
                       <div className="ver-anim">
                         <div className="ver-anim-inner">
                           <div className="ver-panel">
@@ -244,7 +256,7 @@ export function ChecksTable({
 
                 {form?.checkId === r.checkId && (
                   <tr className="ivf-row">
-                    <td colSpan={10}>
+                    <td colSpan={11}>
                       <InlineVersionForm
                         title={form.title}
                         initial={form.initial}
